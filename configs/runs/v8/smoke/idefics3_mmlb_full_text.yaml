@@ -1,0 +1,9 @@
+# v8 smoke (2026-10-26): idefics3 reader, MMLB full history (noop), tool_mode text, 3 items. Interface check only.
+name: v8smoke_idefics3_mmlb_full_text
+serve: configs/serve/idefics3_8b_dev1.yaml
+dataset: configs/datasets/mmlongbench_doc.yaml
+backend: openhands
+policy: noop
+tool_mode: text
+dataset_overrides:
+  crop_guard: 5

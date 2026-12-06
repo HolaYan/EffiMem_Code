@@ -1,0 +1,18 @@
+# v10 reader (2026-10-30): Kimi-VL-A3B-Instruct replaces Idefics3-8B-Llama3, which produced no function calls under in-context
+# function calling (AndroTMem TCR 0). MoonViT (native resolution, 14 px patches, 2x2 merge, <= 4096 input patches) + Moonlight MoE
+# decoder (DeepSeek-V3 architecture, 16B total / 3B active, MLA). Image tokens from its own HF processor: 1060 per 1080x2400
+# AndroTMem screenshot, ~1077 per document page. 128K context; the chat template has no tool slot -> tool_mode text.
+model: moonshotai/Kimi-VL-A3B-Instruct
+served_model_name: kimi-vl-a3b
+vllm_version: 0.30.0
+host: 127.0.0.1
+replicas:
+- gpus: [0]
+  port: 8001
+tensor_parallel_size: 1
+vision: {patch_size: 14, merge_size: 2}
+coord_system: rel1000
+limit_mm_per_prompt: {image: 80}
+allowed_local_media_path: .
+args: {trust-remote-code: true, max-model-len: 131072, gpu-memory-utilization: 0.9, enable-prefix-caching: true,
+  enable-prompt-tokens-details: true, seed: 0}

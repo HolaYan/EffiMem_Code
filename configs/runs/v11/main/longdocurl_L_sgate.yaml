@@ -1,0 +1,25 @@
+# v11 (2026-10-29): learned controller, serial_gate, Qwen3-VL-8B dev 200, 8K
+name: v11_longdocurl_L_sgate
+serve: configs/serve/qwen3vl8b_dev1_v9A_embeds.yaml
+dataset: configs/datasets/longdocurl.yaml
+dataset_overrides:
+  crop_guard: 5
+backend: openhands
+tool_mode: native
+policy: hist_learned
+policy_cfg:
+  budget: 8000
+  low_water: 0.5
+  predictor: runs/controller/pred_qwen3vl8b
+  cost_model: configs/controller/cost_qwen3vl8b_l40s.json
+  controller: serial_gate
+  lam: 1.0
+  K: 4
+  boundaries: 8
+  beam: 16
+  cost_bin: 64
+  compact_frac: 0.25
+  old: pdf_text
+  xml_max_chars: 2000
+  keep_cropped: true
+  bench: longdocurl

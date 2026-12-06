@@ -1,0 +1,20 @@
+# v10 (2026-10-28): main-table rows for the other readers. Same serve for the Full and the 8K text-ladder arm of a reader;
+# reader kimivl: Kimi-VL-A3B-Instruct (2026-10-30, replaces Idefics3-8B-Llama3, which emitted no function calls in text tool mode); ~1060 image tokens per screenshot, max-model-len 131072, tool_mode text (no tool slot in its template). Text tokens with its own tokenizer; image tokens from its own HF processor.
+name: v10_kimivl_mmlb_kc
+serve: configs/serve/v10_kimivl.yaml
+dataset: configs/datasets/mmlongbench_doc.yaml
+backend: openhands
+policy: hist_text
+policy_cfg:
+  budget: 8000
+  select: value
+  rewrite: batched
+  low_water: 0.5
+  old: pdf_text
+  xml_max_chars: 2000
+  text_in_budget: true
+  keep_cropped: true
+  text_tokenizer: moonshotai/Kimi-VL-A3B-Instruct
+  vision: {counter: hf, model: moonshotai/Kimi-VL-A3B-Instruct}
+tool_mode: text
+dataset_overrides: {crop_guard: 5}

@@ -1,0 +1,13 @@
+# LongDocURL (2026-10-18): 396 PDFs (mean 85.6 pages), 2,325 QA. Same agent tools and scoring as mmlongbench_doc.yaml.
+name: longdocurl
+root: data/LongDocURL
+samples_file: LongDocURL_public_with_subtask_category.jsonl
+documents_dir: documents
+docs_cache: data/_render_cache/longdocurl
+dpi: 144
+crop_dpi: 288
+pages_per_view: 4
+search_top_k: 5
+enable_search: true
+enable_crop: true
+extractor: {mode: proxy}

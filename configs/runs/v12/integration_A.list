@@ -1,0 +1,4 @@
+configs/runs/v12/integration/atm_A_L_sgate.yaml
+configs/runs/v12/integration/atm_A_L_joint.yaml
+configs/runs/v12/integration/mmlb_A_L_sgate.yaml
+configs/runs/v12/integration/mmlb_A_L_joint.yaml

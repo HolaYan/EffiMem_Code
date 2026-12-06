@@ -1,0 +1,9 @@
+# v8 smoke (2026-10-26): glm46v reader, AndroTMem full history (noop), tool_mode text, 3 tasks. Interface check only.
+name: v8smoke_glm46v_atm_full_text
+serve: configs/serve/glm46v_flash_dev1.yaml
+dataset: configs/datasets/androtmem.yaml
+dataset_overrides:
+  protocol: agent
+backend: openhands
+tool_mode: text
+policy: noop

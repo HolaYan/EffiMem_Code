@@ -1,0 +1,23 @@
+# v11 baselines (2026-10-29): TRACE-adapt: image-only carrier (thumbnail rung), retirement in relevance (evidence) order; Qwen3-VL-8B dev 200, 8K, same shell and cost model as the learned controller
+name: v11_longdocurl_X_trace
+serve: configs/serve/qwen3vl8b_dev1_v9A_embeds.yaml
+dataset: configs/datasets/longdocurl.yaml
+dataset_overrides:
+  crop_guard: 5
+backend: openhands
+tool_mode: native
+policy: hist_learned
+policy_cfg:
+  budget: 8000
+  low_water: 0.5
+  cost_model: configs/controller/cost_qwen3vl8b_l40s.json
+  controller: fixed_batch
+  lam: 1.0
+  K: 4
+  compact_frac: 0.25
+  old: pdf_text
+  xml_max_chars: 2000
+  keep_cropped: true
+  bench: longdocurl
+  scorer: relevance
+  native_only: true

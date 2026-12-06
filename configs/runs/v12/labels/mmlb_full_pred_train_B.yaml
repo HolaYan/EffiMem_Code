@@ -1,0 +1,14 @@
+# v12 (2026-11-08): full-history reference trajectories of checkpoint B (atm2_B_merged) on the MMLB pred_train split
+# (68 items), as v8/labels/mmlb_full_pred_train.yaml for the original reader; the checkpoint's vision LoRA was trained on
+# AndroTMem only, so this is the document side of the same reader.
+name: v12_mmlb_B_full_pred_train
+serve: configs/serve/qwen3vl8b_dev1_v9r2atmB.yaml
+dataset: configs/datasets/mmlongbench_doc.yaml
+backend: openhands
+policy: noop
+tool_mode: native
+dataset_overrides:
+  crop_guard: 5
+subset:
+  split: configs/splits/mmlongbench_doc.json
+  part: pred_train

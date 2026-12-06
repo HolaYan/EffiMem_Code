@@ -1,0 +1,12 @@
+# v11 baselines (2026-10-29): official protocol v1 with ALL actions and ALL history screenshots (reference); Qwen3-VL-8B dev 200 under the v9A serve
+name: v11_atm_X_official_full
+serve: configs/serve/qwen3vl8b_dev1_v9A_embeds.yaml
+dataset: configs/datasets/androtmem.yaml
+dataset_overrides:
+  protocol: official
+backend: minimal
+policy: androtmem_official
+policy_cfg:
+  version: v1
+  full_history: true
+tool_mode: text

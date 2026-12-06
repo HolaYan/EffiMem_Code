@@ -1,0 +1,9 @@
+# v10 (2026-10-28): main-table rows for the other readers. Same serve for the Full and the 8K text-ladder arm of a reader;
+# reader qwen32b: Qwen3-VL-32B-Instruct-FP8 on two L40S (tensor parallel 2): 131072 context and 80 images per prompt, the same pixel rule as the 8B serve. Image tokens: Qwen smart_resize (default counter).
+name: v10_qwen32b_longdocurl_full
+serve: configs/serve/v10_qwen32b.yaml
+dataset: configs/datasets/longdocurl.yaml
+backend: openhands
+policy: noop
+tool_mode: native
+dataset_overrides: {crop_guard: 5}

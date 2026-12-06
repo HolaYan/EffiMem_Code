@@ -1,0 +1,14 @@
+# v8 (2026-10-26): full-history reference trajectories on the AndroTMem pred_train split (265 tasks; cluster-disjoint
+# from dev 200 / test / calib). The recorded calls are the reference decisions for signed-loss labels and fit the
+# serving cost model. Same settings as v6_androtmem_full (serve v2, agent protocol, format_error_skip off).
+name: v8_androtmem_full_pred_train
+serve: configs/serve/qwen3vl8b_dev1_v2.yaml
+dataset: configs/datasets/androtmem.yaml
+dataset_overrides:
+  protocol: agent
+backend: openhands
+tool_mode: native
+policy: noop
+subset:
+  split: configs/splits/androtmem.json
+  part: pred_train

@@ -1,0 +1,11 @@
+# v9 (2026-10-27): AndroTMem full history (noop), condition A (original Qwen3-VL-8B), under the v9 serve of the pair
+# (0.84 GPU memory, --enable-mm-embeds) with the v8 resource sampling. Reference arm of the main table's ATM-F row;
+# v6_androtmem_full is the same configuration under serve v2 (0.90) without the sampler.
+name: v9_atm_A_full
+serve: configs/serve/qwen3vl8b_dev1_v9atmA_embeds.yaml
+dataset: configs/datasets/androtmem.yaml
+dataset_overrides:
+  protocol: agent
+backend: openhands
+tool_mode: native
+policy: noop

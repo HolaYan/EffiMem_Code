@@ -1,0 +1,11 @@
+# Round 2: checkpoint trained with prompts in the harness layout (atm2_B).
+# v9 (2026-10-27): v6/androtmem_full with the merged AndroTMem vision-LoRA checkpoint, condition B (B = full-history SFT, C = mixed-history SFT).
+# Same harness, dev set (200 tasks, seed 0), official scoring; only the served weights change.
+name: v9r2_atm_B_full
+serve: configs/serve/qwen3vl8b_dev1_v9r2atmB.yaml
+dataset: configs/datasets/androtmem.yaml
+dataset_overrides:
+  protocol: agent
+backend: openhands
+tool_mode: native
+policy: noop

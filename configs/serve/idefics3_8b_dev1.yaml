@@ -1,0 +1,21 @@
+# v8 reader panel (2026-10-26): Idefics3-8B-Llama3, 1 replica on 1 L40S. NOT yet validated (smoke job).
+# No tool-calling training: runs use tool_mode: text (JSON action in the reply). Images are split into 364 px
+# crops of 169 tokens each; longest_edge 3*364 caps one image at 10 crops (~1.7K tokens).
+model: HuggingFaceM4/Idefics3-8B-Llama3
+served_model_name: idefics3-8b
+vllm_version: "0.30.0"
+host: 127.0.0.1
+replicas:
+  - {gpus: [0], port: 8001}
+tensor_parallel_size: 1
+vision: {patch_size: 14, merge_size: 1}
+coord_system: rel1000
+mm_processor_kwargs: {size: {longest_edge: 1092}}
+limit_mm_per_prompt: {image: 40}
+allowed_local_media_path: .
+args:
+  max-model-len: 32768
+  gpu-memory-utilization: 0.90
+  enable-prefix-caching: true
+  enable-prompt-tokens-details: true
+  seed: 0

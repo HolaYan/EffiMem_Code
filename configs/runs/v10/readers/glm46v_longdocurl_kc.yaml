@@ -1,0 +1,24 @@
+# v10 (2026-10-28): main-table rows for the other readers. Same serve for the Full and the 8K text-ladder arm of a reader;
+# reader glm46v: GLM-4.6V-Flash; image pixels capped at 3136..1003520 like the Qwen serve (its default 9.6 Mpx gives 3356 tokens per screenshot), max-model-len 131072 (2 KV heads: cheap KV). Image tokens from its own HF processor with the same size cap.
+name: v10_glm46v_longdocurl_kc
+serve: configs/serve/v10_glm46v.yaml
+dataset: configs/datasets/longdocurl.yaml
+backend: openhands
+policy: hist_text
+policy_cfg:
+  budget: 8000
+  select: value
+  rewrite: batched
+  low_water: 0.5
+  old: pdf_text
+  xml_max_chars: 2000
+  text_in_budget: true
+  keep_cropped: true
+  text_tokenizer: zai-org/GLM-4.6V-Flash
+  vision:
+    counter: hf
+    model: zai-org/GLM-4.6V-Flash
+    proc_kwargs:
+      size: {shortest_edge: 3136, longest_edge: 1003520}
+tool_mode: native
+dataset_overrides: {crop_guard: 5}

@@ -1,0 +1,7 @@
+name: androtmem
+gt_file: data/AndroTMem-Bench/merged_anno_new.jsonl  # 1014 tasks, one per line (official GT, XML inline)
+image_root: data/AndroTMem-Bench/imgs     # flat <uuid>.png, extracted from imgs.zip
+include_xml: false
+history_source: predicted                 # predicted (official) | gold
+protocol: agent                           # agent (multi-turn, full history) | official (paper v1 prompting)
+tcr_protocol: first_finish               # first_finish (agent's first FINISH ends the episode; primary since 2026-10-26) | official (replay to the end)

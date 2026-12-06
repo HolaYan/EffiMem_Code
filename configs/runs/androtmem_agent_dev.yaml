@@ -1,0 +1,9 @@
+# W2, our setting: multi-turn GUI agent with full history (noop), OpenHands backend.
+name: androtmem_agent_dev
+serve: configs/serve/qwen3vl8b_dev.yaml
+dataset: configs/datasets/androtmem.yaml
+dataset_overrides:
+  protocol: agent
+backend: openhands
+policy: noop
+tool_mode: native

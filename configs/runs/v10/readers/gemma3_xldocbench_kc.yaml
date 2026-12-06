@@ -1,0 +1,21 @@
+# v10 (2026-10-28): main-table rows for the other readers. Same serve for the Full and the 8K text-ladder arm of a reader;
+# reader gemma3: Gemma-3-12B-it (2026-10-29, replaces Pixtral-12B: the vLLM 0.30 Pixtral module does not import under transformers 5.17); every image = 256 tokens at any size (896 px SigLIP, pan-and-scan off), max-model-len 65536, tool_mode text (no tool-calling training). Text tokens with its own tokenizer; image tokens from its own HF processor.
+name: v10_gemma3_xldocbench_kc
+serve: configs/serve/v10_gemma3.yaml
+dataset: configs/datasets/xldocbench.yaml
+backend: openhands
+policy: hist_text
+policy_cfg:
+  budget: 8000
+  select: value
+  rewrite: batched
+  low_water: 0.5
+  old: pdf_text
+  xml_max_chars: 2000
+  text_in_budget: true
+  keep_cropped: true
+  text_tokenizer: google/gemma-3-12b-it
+  vision: {counter: hf, model: google/gemma-3-12b-it}
+tool_mode: text
+merge_adjacent_roles: true   # Gemma 3's template requires strict user/assistant alternation
+dataset_overrides: {crop_guard: 5}

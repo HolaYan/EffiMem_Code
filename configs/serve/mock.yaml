@@ -1,0 +1,8 @@
+# CPU-only mock server (python -m tests.mock_vllm --port 8001) for dry runs.
+model: mock
+served_model_name: mock
+host: 127.0.0.1
+replicas: [{gpus: [], port: 8001}]
+vision: {patch_size: 16, merge_size: 2}
+coord_system: rel1000
+mm_processor_kwargs: {max_pixels: 1003520, min_pixels: 3136}

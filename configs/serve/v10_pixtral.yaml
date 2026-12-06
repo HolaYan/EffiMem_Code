@@ -1,0 +1,16 @@
+# v10 (2026-10-28): Pixtral-12B; max-model-len 90112 (full AndroTMem history = ~35 screenshots x 1920 tokens), 0.92 GPU memory (24 GB weights + ~14.8 GB KV), up to 80 images. Image tokens: mistral_common rule (longest edge 1024, patch 16, one break per row). Text tokens counted with the Qwen3-VL tokenizer as a proxy (Pixtral's tekken tokenizer has no HF AutoTokenizer).
+model: mistralai/Pixtral-12B-2409
+served_model_name: pixtral-12b
+vllm_version: 0.30.0
+host: 127.0.0.1
+replicas:
+- gpus: [0]
+  port: 8001
+tensor_parallel_size: 1
+vision: {patch_size: 16, merge_size: 1}
+coord_system: rel1000
+limit_mm_per_prompt: {image: 80}
+allowed_local_media_path: .
+args: {tokenizer-mode: mistral, config-format: mistral, load-format: mistral, max-model-len: 90112, gpu-memory-utilization: 0.92,
+  enable-prefix-caching: true, enable-prompt-tokens-details: true, enable-auto-tool-choice: true, tool-call-parser: mistral,
+  seed: 0}

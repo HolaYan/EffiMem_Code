@@ -1,0 +1,24 @@
+# v8 reader panel (2026-10-26): GLM-4.6V-Flash (9B), 1 replica on 1 L40S. NOT yet validated (see smoke job).
+# Thinking is switched off through the chat template so outputs are comparable with the other readers; the GLM
+# tool parser is the GLM-4.x text format. patch 14 x merge 2 = 28 px per visual token (GLM-4.xV).
+model: zai-org/GLM-4.6V-Flash
+served_model_name: glm-4.6v-flash
+vllm_version: "0.30.0"
+host: 127.0.0.1
+replicas:
+  - {gpus: [0], port: 8001}
+tensor_parallel_size: 1
+vision: {patch_size: 14, merge_size: 2}
+coord_system: rel1000
+limit_mm_per_prompt: {image: 80}
+allowed_local_media_path: .
+args:
+  max-model-len: 65536
+  gpu-memory-utilization: 0.90
+  enable-prefix-caching: true
+  enable-prompt-tokens-details: true
+  enable-auto-tool-choice: true
+  tool-call-parser: glm47_moe
+  reasoning-parser: glm47_moe
+  default-chat-template-kwargs: '{"enable_thinking": false}'
+  seed: 0

@@ -1,0 +1,9 @@
+# v8 smoke (2026-10-26): pixtral reader, AndroTMem full history (noop), tool_mode native, 3 tasks. Interface check only.
+name: v8smoke_pixtral_atm_full_native
+serve: configs/serve/pixtral12b_dev1.yaml
+dataset: configs/datasets/androtmem.yaml
+dataset_overrides:
+  protocol: agent
+backend: openhands
+tool_mode: native
+policy: noop

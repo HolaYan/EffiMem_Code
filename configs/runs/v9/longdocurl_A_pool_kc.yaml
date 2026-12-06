@@ -1,0 +1,24 @@
+# v9 (2026-10-27): longdocurl_A_method_kc with the two pooled levels of the training bank (hist_pool: image -> pooled x1/4
+# -> pooled x1/16 -> text -> placeholder, same budget / allocator / batching; pages without a text layer: pooled
+# levels then placeholder). Served weights = condition A; pooled features from the same checkpoint.
+name: v9_longdocurl_A_pool_kc
+serve: configs/serve/qwen3vl8b_dev1_v9A_embeds.yaml
+dataset: configs/datasets/longdocurl.yaml
+backend: openhands
+policy: hist_pool
+policy_cfg:
+  budget: 8000
+  select: value
+  rewrite: batched
+  low_water: 0.5
+  old: pdf_text
+  xml_max_chars: 2000
+  text_in_budget: true
+  keep_cropped: true
+  pool_levels: [2, 4]
+  vision_model: Qwen/Qwen3-VL-8B-Instruct
+  features: hf
+  pool_device: cuda
+tool_mode: native
+dataset_overrides:
+  crop_guard: 5

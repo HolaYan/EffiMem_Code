@@ -1,0 +1,14 @@
+# v8 (2026-10-26): reference (full-history) trajectories on the pred_train split of longdocurl: the recorded tool calls
+# and answers are the reference decisions for the signed-loss labels; the recorded requests/latencies fit the
+# serving cost model. Same settings as the v3 dev reference (serve v2, crop guard 5, official scoring).
+name: v8_longdocurl_full_pred_train
+serve: configs/serve/qwen3vl8b_dev1_v2.yaml
+dataset: configs/datasets/longdocurl.yaml
+backend: openhands
+policy: noop
+tool_mode: native
+dataset_overrides:
+  crop_guard: 5
+subset:
+  split: configs/splits/longdocurl.json
+  part: pred_train

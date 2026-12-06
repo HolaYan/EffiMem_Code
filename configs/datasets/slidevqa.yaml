@@ -1,0 +1,6 @@
+name: slidevqa
+annotations: data/SlideVQA/annotations/qa/test.jsonl
+images_root: data/SlideVQA/images/test
+keys: {deck: deck_name, question: question, answer: answer, id: qa_id, evidence: evidence_pages}
+# ocr_file: data/SlideVQA/ocr_test.json   # enables search_text
+pages_per_view: 4

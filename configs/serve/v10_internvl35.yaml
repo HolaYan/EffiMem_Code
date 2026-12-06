@@ -1,0 +1,16 @@
+# v10 (2026-10-28; fixed 2026-10-29: the tiling limit goes through hf-overrides because vLLM 0.30 hands mm_processor_kwargs to its video processor too, which rejects max_dynamic_patch; served in text tool mode - the chat template has no tool slot): InternVL3.5-8B; max-model-len 40960 (= its max_position_embeddings), up to 80 images per prompt (AndroTMem full history needs >= 70). Image tokens: InternVL tiling with max_dynamic_patch 6 (+ thumbnail) = 768 per AndroTMem screenshot.
+model: OpenGVLab/InternVL3_5-8B
+served_model_name: internvl3.5-8b
+vllm_version: 0.30.0
+host: 127.0.0.1
+replicas:
+- gpus: [0]
+  port: 8001
+tensor_parallel_size: 1
+vision: {patch_size: 14, merge_size: 2}
+image_counter: {counter: internvl, max_dynamic_patch: 6}   # profiling ledger (its HF processor does not load under transformers 5.17)
+coord_system: rel1000
+limit_mm_per_prompt: {image: 80}
+allowed_local_media_path: .
+args: {trust-remote-code: true, hf-overrides: '{"max_dynamic_patch": 6}', max-model-len: 40960, gpu-memory-utilization: 0.9, enable-prefix-caching: true, enable-prompt-tokens-details: true,
+  enable-auto-tool-choice: true, tool-call-parser: hermes, seed: 0}

@@ -1,0 +1,17 @@
+# v10 (2026-10-28): Idefics3-8B-Llama3; max-model-len 131072 (Llama-3.1 positions; KV 131 KB/token), up to 80 images; tool_mode text (no tool-calling training). Image tokens from its own HF processor (longest edge 1092 -> 1603 per screenshot).
+model: HuggingFaceM4/Idefics3-8B-Llama3
+served_model_name: idefics3-8b
+vllm_version: 0.30.0
+host: 127.0.0.1
+replicas:
+- gpus: [0]
+  port: 8001
+tensor_parallel_size: 1
+vision: {patch_size: 14, merge_size: 1}
+coord_system: rel1000
+mm_processor_kwargs:
+  size: {longest_edge: 1092}
+limit_mm_per_prompt: {image: 80}
+allowed_local_media_path: .
+args: {max-model-len: 131072, gpu-memory-utilization: 0.9, enable-prefix-caching: true, enable-prompt-tokens-details: true,
+  seed: 0}

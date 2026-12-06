@@ -1,0 +1,16 @@
+# v10 (2026-10-28): budget sensitivity B = 4K / 16K for the parameter table (row (a) B); identical to the v9 8K yaml except `budget` and `name`.
+name: v10_atm_A_method_b16k
+serve: configs/serve/qwen3vl8b_dev1_v9atmA_embeds.yaml
+dataset: configs/datasets/androtmem.yaml
+dataset_overrides:
+  protocol: agent
+backend: openhands
+tool_mode: native
+policy: hist_text
+policy_cfg:
+  budget: 16000
+  select: value
+  rewrite: batched
+  low_water: 0.5
+  old: xml_text
+  text_in_budget: true

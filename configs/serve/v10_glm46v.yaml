@@ -1,0 +1,18 @@
+# v10 (2026-10-28; fixed 2026-10-29: parsers glm45 - glm47_moe is not a vLLM 0.30 parser name): GLM-4.6V-Flash; image pixels capped at 3136..1003520 like the Qwen serve (its default 9.6 Mpx gives 3356 tokens per screenshot), max-model-len 131072 (2 KV heads: cheap KV). Image tokens from its own HF processor with the same size cap.
+model: zai-org/GLM-4.6V-Flash
+served_model_name: glm-4.6v-flash
+vllm_version: 0.30.0
+host: 127.0.0.1
+replicas:
+- gpus: [0]
+  port: 8001
+tensor_parallel_size: 1
+vision: {patch_size: 14, merge_size: 2}
+coord_system: rel1000
+limit_mm_per_prompt: {image: 80}
+allowed_local_media_path: .
+args: {max-model-len: 131072, gpu-memory-utilization: 0.9, enable-prefix-caching: true, enable-prompt-tokens-details: true,
+  enable-auto-tool-choice: true, tool-call-parser: glm45, reasoning-parser: glm45, default-chat-template-kwargs: '{"enable_thinking":
+    false}', seed: 0}
+mm_processor_kwargs:
+  size: {shortest_edge: 3136, longest_edge: 1003520}

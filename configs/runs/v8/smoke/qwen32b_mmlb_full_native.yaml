@@ -1,0 +1,9 @@
+# v8 smoke (2026-10-26): Qwen3-VL-32B FP8 on 2 L40S, mmlb full history (noop), native tools, 3 items.
+name: v8smoke_qwen32b_mmlb_full_native
+serve: configs/serve/qwen3vl32b_fp8_2_v2.yaml
+dataset: configs/datasets/mmlongbench_doc.yaml
+backend: openhands
+policy: noop
+tool_mode: native
+dataset_overrides:
+  crop_guard: 5

@@ -1,0 +1,18 @@
+# v12 (2026-10-31): CADOC reproduced from its paper (vagent/memory/history_cadoc.py): rule-written Cards for tool
+# results outside the hot tail, waiting-ledger commits (w_r 0.1, h 8, T_hot 12.8K, F_0 0), retrieve_object tool;
+# images exactly as in full history (CADOC defines no image handling).
+name: v12_xldocbench_cadoc
+serve: configs/serve/qwen3vl8b_dev1_v9A_embeds.yaml
+dataset: configs/datasets/xldocbench.yaml
+dataset_overrides:
+  crop_guard: 5
+backend: openhands
+tool_mode: native
+policy: hist_cadoc
+policy_cfg:
+  w_r: 0.1
+  h: 8
+  t_hot: 12800
+  f0: 0.0
+  guard_tokens: 25600
+  text_tokenizer: Qwen/Qwen3-VL-8B-Instruct

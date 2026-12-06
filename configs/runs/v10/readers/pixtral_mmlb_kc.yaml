@@ -1,0 +1,20 @@
+# v10 (2026-10-28): main-table rows for the other readers. Same serve for the Full and the 8K text-ladder arm of a reader;
+# reader pixtral: Pixtral-12B; max-model-len 90112 (full AndroTMem history = ~35 screenshots x 1920 tokens), 0.92 GPU memory (24 GB weights + ~14.8 GB KV), up to 80 images. Image tokens: mistral_common rule (longest edge 1024, patch 16, one break per row). Text tokens counted with the Qwen3-VL tokenizer as a proxy (Pixtral's tekken tokenizer has no HF AutoTokenizer).
+name: v10_pixtral_mmlb_kc
+serve: configs/serve/v10_pixtral.yaml
+dataset: configs/datasets/mmlongbench_doc.yaml
+backend: openhands
+policy: hist_text
+policy_cfg:
+  budget: 8000
+  select: value
+  rewrite: batched
+  low_water: 0.5
+  old: pdf_text
+  xml_max_chars: 2000
+  text_in_budget: true
+  keep_cropped: true
+  text_tokenizer: Qwen/Qwen3-VL-8B-Instruct
+  vision: {counter: pixtral}
+tool_mode: native
+dataset_overrides: {crop_guard: 5}

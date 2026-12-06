@@ -1,0 +1,9 @@
+# v8 smoke (2026-10-26): pixtral reader, MMLB full history (noop), tool_mode native, 3 items. Interface check only.
+name: v8smoke_pixtral_mmlb_full_native
+serve: configs/serve/pixtral12b_dev1.yaml
+dataset: configs/datasets/mmlongbench_doc.yaml
+backend: openhands
+policy: noop
+tool_mode: native
+dataset_overrides:
+  crop_guard: 5

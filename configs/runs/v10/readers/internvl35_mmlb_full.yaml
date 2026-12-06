@@ -1,0 +1,9 @@
+# v10 (2026-10-28): main-table rows for the other readers. Same serve for the Full and the 8K text-ladder arm of a reader;
+# reader internvl35: InternVL3.5-8B; max-model-len 40960 (= its max_position_embeddings), up to 80 images per prompt (AndroTMem full history needs >= 70). Image tokens: InternVL tiling with max_dynamic_patch 6 (+ thumbnail) = 768 per AndroTMem screenshot.
+name: v10_internvl35_mmlb_full
+serve: configs/serve/v10_internvl35.yaml
+dataset: configs/datasets/mmlongbench_doc.yaml
+backend: openhands
+policy: noop
+tool_mode: text   # 2026-10-29: the InternVL3.5 chat template ignores `tools` and drops tool_calls, so native tool calling never shows the model its tools; text mode = OpenHands in-context function calling (as Idefics3)
+dataset_overrides: {crop_guard: 5}

@@ -1,0 +1,27 @@
+# v12 integration (2026-11-08): adapted reader + learned controller, paper Figure-1 system check. Checkpoint A (A original; B full-history vision LoRA; C mixed-history vision LoRA = atm2_*_merged, the paper's six-cell checkpoints), learned controller serial_gate, compact rung = POOLED level pool2 (the training bank's interface; markers -> image_embeds from the served checkpoint), predictor and labels of the same checkpoint (runs/controller/pred_qwen3vl8b_pool_A).
+name: v12_atm_A_L_sgate
+serve: configs/serve/qwen3vl8b_dev1_v9A_embeds.yaml
+dataset: configs/datasets/androtmem.yaml
+dataset_overrides:
+  protocol: agent
+backend: openhands
+tool_mode: native
+policy: hist_learned
+policy_cfg:
+  budget: 8000
+  low_water: 0.5
+  predictor: runs/controller/pred_qwen3vl8b_pool_A
+  cost_model: configs/controller/cost_qwen3vl8b_l40s.json
+  controller: serial_gate
+  lam: 1.0
+  K: 4
+  boundaries: 8
+  beam: 16
+  cost_bin: 64
+  compact_frac: 0.25
+  compact: pool
+  vision_model: Qwen/Qwen3-VL-8B-Instruct
+  features: hf
+  pool_device: cuda
+  old: xml_text
+  bench: androtmem

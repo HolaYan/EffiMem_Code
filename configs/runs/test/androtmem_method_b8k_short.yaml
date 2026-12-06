@@ -1,0 +1,21 @@
+# test split (2026-10-26): confirmation runs on the fixed test split (configs/splits/<dataset>.json, part=test; shares no cluster with the 200-item dev set). Same settings as the dev runs: serve v2 (batch-invariant, 131K), official scoring, format_error_skip off.
+# method: 8K + in-place UI text in the budget + min_text_chars 120 (GUI main setting).
+name: test_androtmem_method_b8k_short
+serve: configs/serve/qwen3vl8b_dev1_v2.yaml
+dataset: configs/datasets/androtmem.yaml
+dataset_overrides:
+  protocol: agent
+backend: openhands
+tool_mode: native
+policy: hist_text
+policy_cfg:
+  budget: 8000
+  select: value
+  rewrite: batched
+  low_water: 0.5
+  old: xml_text
+  text_in_budget: true
+  min_text_chars: 120
+subset:
+  split: configs/splits/androtmem.json   # fixed test split; overrides shuffle / limit
+  part: test

@@ -1,0 +1,16 @@
+configs/runs/v11/main/longdocurl_L_fixed.yaml
+configs/runs/v11/main/longdocurl_L_sgate.yaml
+configs/runs/v11/main/longdocurl_L_sledger.yaml
+configs/runs/v11/main/longdocurl_L_joint.yaml
+configs/runs/v11/main/mmlb_L_fixed.yaml
+configs/runs/v11/main/mmlb_L_sgate.yaml
+configs/runs/v11/main/mmlb_L_sledger.yaml
+configs/runs/v11/main/mmlb_L_joint.yaml
+configs/runs/v11/main/xldocbench_L_fixed.yaml
+configs/runs/v11/main/xldocbench_L_sgate.yaml
+configs/runs/v11/main/xldocbench_L_sledger.yaml
+configs/runs/v11/main/xldocbench_L_joint.yaml
+configs/runs/v11/main/atm_L_fixed.yaml
+configs/runs/v11/main/atm_L_sgate.yaml
+configs/runs/v11/main/atm_L_sledger.yaml
+configs/runs/v11/main/atm_L_joint.yaml

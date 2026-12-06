@@ -1,0 +1,14 @@
+# v12 (2026-11-08): full-history reference trajectories of checkpoint C (atm2_C_merged) on the AndroTMem pred_train split,
+# as v8/labels/androtmem_full_pred_train.yaml for the original reader: the recorded calls are the reference decisions
+# for this checkpoint's signed-loss labels (vagent.labels.generate --compact pool). Serve: the checkpoint's own weights.
+name: v12_atm_C_full_pred_train
+serve: configs/serve/qwen3vl8b_dev1_v9r2atmC.yaml
+dataset: configs/datasets/androtmem.yaml
+dataset_overrides:
+  protocol: agent
+backend: openhands
+tool_mode: native
+policy: noop
+subset:
+  split: configs/splits/androtmem.json
+  part: pred_train

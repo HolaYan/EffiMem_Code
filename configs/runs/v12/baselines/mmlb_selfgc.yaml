@@ -1,0 +1,16 @@
+# v12 (2026-10-31): Self-GC reproduced from its published contract (vagent/memory/history_selfgc.py): planner on a
+# forked prefix (the reader itself), harness rehearsal, commit above 30% projected pruning; images exactly as in full
+# history (Self-GC defines no image handling).
+name: v12_mmlb_selfgc
+serve: configs/serve/qwen3vl8b_dev1_v9A_embeds.yaml
+dataset: configs/datasets/mmlongbench_doc.yaml
+dataset_overrides:
+  crop_guard: 5
+backend: openhands
+tool_mode: native
+policy: hist_selfgc
+policy_cfg:
+  pressure: 0.3
+  commit_cut: 0.3
+  planner_max_tokens: 512
+  text_tokenizer: Qwen/Qwen3-VL-8B-Instruct

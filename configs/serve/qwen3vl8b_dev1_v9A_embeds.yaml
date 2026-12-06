@@ -1,0 +1,23 @@
+# v9 (2026-10-27): condition A (original Qwen3-VL-8B) for every benchmark; --enable-mm-embeds and 0.84 GPU memory so the full, InPlace and pooled arms of a pair share one serve config.
+# Weights: condition A (original Qwen3-VL-8B); otherwise = dev1_v2.
+model: Qwen/Qwen3-VL-8B-Instruct
+served_model_name: qwen3-vl-8b
+vllm_version: "0.30.0"
+host: 127.0.0.1
+replicas:
+  - {gpus: [0], port: 8001}
+tensor_parallel_size: 1
+vision: {patch_size: 16, merge_size: 2}   # Qwen3-VL: 16x2 = 32px per token
+coord_system: rel1000                     # Qwen3-VL emits 0-1000 coordinates
+mm_processor_kwargs: {max_pixels: 1003520, min_pixels: 3136}
+limit_mm_per_prompt: {image: 80}          # AndroTMem full-context needs >= 70
+allowed_local_media_path: .
+args:
+  max-model-len: 131072
+  gpu-memory-utilization: 0.84
+  enable-prefix-caching: true
+  enable-prompt-tokens-details: true
+  enable-auto-tool-choice: true
+  tool-call-parser: hermes
+  seed: 0
+  enable-mm-embeds: true

@@ -1,0 +1,7 @@
+# W1, our setting: agentic doc QA, full history (noop), OpenHands backend.
+name: mmlb_doc_dev
+serve: configs/serve/qwen3vl8b_dev.yaml
+dataset: configs/datasets/mmlongbench_doc.yaml
+backend: openhands
+policy: noop
+tool_mode: native

@@ -1,0 +1,13 @@
+name: mmlongbench_doc
+root: data/MMLongBench-Doc/data          # contains samples.json and documents/
+samples_file: samples.json
+documents_dir: documents
+docs_cache: data/_render_cache/mmlb
+dpi: 144
+crop_dpi: 288
+pages_per_view: 4
+search_top_k: 5
+enable_search: true
+enable_crop: true
+extractor: {mode: proxy}                 # proxy (own model) | external (official: gpt-4o) | none
+# extractor: {mode: external, base_url: https://api.openai.com/v1, model: gpt-4o, api_key_env: OPENAI_API_KEY}

@@ -1,0 +1,23 @@
+# v2 (2026-10-21): max-model-len 131072 (5 full-history AndroTMem tasks overflowed 65536); run with VLLM_BATCH_INVARIANT=1 (deterministic regardless of batching)
+# Single-replica variant of qwen3vl8b_dev.yaml: healthcheck / small dev runs on 1 GPU
+# (useful when the per-user GPU quota is partly consumed by other jobs).
+model: Qwen/Qwen3-VL-8B-Instruct
+served_model_name: qwen3-vl-8b
+vllm_version: "0.30.0"
+host: 127.0.0.1
+replicas:
+  - {gpus: [0], port: 8001}
+tensor_parallel_size: 1
+vision: {patch_size: 16, merge_size: 2}   # Qwen3-VL: 16x2 = 32px per token
+coord_system: rel1000                     # Qwen3-VL emits 0-1000 coordinates
+mm_processor_kwargs: {max_pixels: 1003520, min_pixels: 3136}
+limit_mm_per_prompt: {image: 80}          # AndroTMem full-context needs >= 70
+allowed_local_media_path: .
+args:
+  max-model-len: 131072
+  gpu-memory-utilization: 0.90
+  enable-prefix-caching: true
+  enable-prompt-tokens-details: true
+  enable-auto-tool-choice: true
+  tool-call-parser: hermes
+  seed: 0

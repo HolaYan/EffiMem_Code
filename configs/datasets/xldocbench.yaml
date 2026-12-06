@@ -1,0 +1,14 @@
+name: xldocbench
+root: data/XL-DocBench
+documents_file: data/documents.jsonl      # official release layout (verified 2026-09-29)
+documents_dir: documents                  # PDFs fetched from source urls: scripts/fetch_xldocbench_pdfs.py
+questions_file: data/qa_single_doc.jsonl  # or data/qa_cross_doc.jsonl
+docs_cache: data/_render_cache/xldoc
+dpi: 144
+pages_per_view: 4
+# scorer: the official data/XL-DocBench/evaluate.py (relaxed Acc / F1 / ANLS), wired into the adapter
+crop_dpi: 288
+search_top_k: 5
+enable_search: true                       # as MMLongBench-Doc (2026-10-18)
+enable_crop: true
+require_documents: true                   # drop questions whose source PDF could not be fetched

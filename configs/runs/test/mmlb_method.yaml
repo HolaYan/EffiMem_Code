@@ -1,0 +1,21 @@
+# test split (2026-10-26): confirmation runs on the fixed test split (configs/splits/<dataset>.json, part=test; shares no cluster with the 200-item dev set). Same settings as the dev runs: serve v2 (batch-invariant, 131K), official scoring, format_error_skip off.
+# method: 8K + in-place page text in the budget (docs main setting).
+name: test_mmlb_method
+serve: configs/serve/qwen3vl8b_dev1_v2.yaml
+dataset: configs/datasets/mmlongbench_doc.yaml
+backend: openhands
+policy: hist_text
+policy_cfg:
+  budget: 8000
+  select: value
+  rewrite: batched
+  low_water: 0.5
+  old: pdf_text
+  xml_max_chars: 2000
+  text_in_budget: true
+tool_mode: native
+dataset_overrides:
+  crop_guard: 5
+subset:
+  split: configs/splits/mmlongbench_doc.json   # fixed test split; overrides shuffle / limit
+  part: test

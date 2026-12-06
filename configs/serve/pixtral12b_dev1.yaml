@@ -1,0 +1,24 @@
+# v8 reader panel (2026-10-26): Pixtral-12B-2409, 1 replica on 1 L40S (BF16 ~25 GB). NOT yet validated (smoke job).
+# Mistral tokenizer / config / weight format; mistral tool parser. 16 px patches, [IMG_BREAK] per row.
+model: mistralai/Pixtral-12B-2409
+served_model_name: pixtral-12b
+vllm_version: "0.30.0"
+host: 127.0.0.1
+replicas:
+  - {gpus: [0], port: 8001}
+tensor_parallel_size: 1
+vision: {patch_size: 16, merge_size: 1}
+coord_system: rel1000
+limit_mm_per_prompt: {image: 40}
+allowed_local_media_path: .
+args:
+  tokenizer-mode: mistral
+  config-format: mistral
+  load-format: mistral
+  max-model-len: 65536
+  gpu-memory-utilization: 0.90
+  enable-prefix-caching: true
+  enable-prompt-tokens-details: true
+  enable-auto-tool-choice: true
+  tool-call-parser: mistral
+  seed: 0

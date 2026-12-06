@@ -1,0 +1,28 @@
+# Same as qwen3vl32b_fp8_1.yaml but up to 16 images per prompt (2026-10-13): the evidence diagnostic adds
+# re-shown screenshots / crops, and 57 of 100 `pair` episodes hit the 8-image cap. Same model, weights and
+# context length, so outputs are unchanged for prompts that fit both; only the multimodal limit differs.
+# Single-replica 32B FP8 on ONE L40S, for the official AndroTMem protocol (single-turn, ~2K-token
+# prompts). Weights take ~33-35 GB, leaving ~9 GB of KV (~35K tokens at ~256 KB/token), so
+# max-model-len is 32768 (vLLM refuses a max-model-len the KV cache cannot hold) and runs should
+# use concurrency_per_replica <= 8. NOT suitable for the agent protocol (full history > 50K tokens):
+# use 2 GPUs with tensor parallelism for that.
+model: Qwen/Qwen3-VL-32B-Instruct-FP8
+served_model_name: qwen3-vl-32b-fp8
+vllm_version: "0.30.0"
+host: 127.0.0.1
+replicas:
+  - {gpus: [0], port: 8001}
+tensor_parallel_size: 1
+vision: {patch_size: 16, merge_size: 2}
+coord_system: rel1000
+mm_processor_kwargs: {max_pixels: 1003520, min_pixels: 3136}
+limit_mm_per_prompt: {image: 16}
+allowed_local_media_path: .
+args:
+  max-model-len: 32768
+  gpu-memory-utilization: 0.92
+  enable-prefix-caching: true
+  enable-prompt-tokens-details: true
+  enable-auto-tool-choice: true
+  tool-call-parser: hermes
+  seed: 0

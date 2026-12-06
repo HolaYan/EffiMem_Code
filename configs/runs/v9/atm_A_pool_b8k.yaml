@@ -1,0 +1,21 @@
+# v9 (2026-10-27): v6/androtmem_method_b8k with the two pooled levels of the training bank (hist_pool: image -> pooled x1/4 -> pooled
+# x1/16 -> text -> placeholder, same budget / allocator / batching), served weights = condition A, features from the same checkpoint.
+name: v9_atm_A_pool_b8k
+serve: configs/serve/qwen3vl8b_dev1_v9atmA_embeds.yaml
+dataset: configs/datasets/androtmem.yaml
+dataset_overrides:
+  protocol: agent
+backend: openhands
+tool_mode: native
+policy: hist_pool
+policy_cfg:
+  budget: 8000
+  select: value
+  rewrite: batched
+  low_water: 0.5
+  old: xml_text
+  text_in_budget: true
+  pool_levels: [2, 4]
+  vision_model: Qwen/Qwen3-VL-8B-Instruct
+  features: hf
+  pool_device: cuda

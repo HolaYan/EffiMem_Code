@@ -1,0 +1,23 @@
+# v10 (2026-10-28): main-table rows for the other readers. Same serve for the Full and the 8K text-ladder arm of a reader;
+# reader glm46v: GLM-4.6V-Flash; image pixels capped at 3136..1003520 like the Qwen serve (its default 9.6 Mpx gives 3356 tokens per screenshot), max-model-len 131072 (2 KV heads: cheap KV). Image tokens from its own HF processor with the same size cap.
+name: v10_glm46v_atm_b8k_think
+serve: configs/serve/v10_glm46v_think.yaml
+dataset: configs/datasets/androtmem.yaml
+dataset_overrides: {protocol: agent}
+backend: openhands
+tool_mode: native
+policy: hist_text
+policy_cfg:
+  budget: 8000
+  select: value
+  rewrite: batched
+  low_water: 0.5
+  old: xml_text
+  text_in_budget: true
+  text_tokenizer: zai-org/GLM-4.6V-Flash
+  vision:
+    counter: hf
+    model: zai-org/GLM-4.6V-Flash
+    proc_kwargs:
+      size: {shortest_edge: 3136, longest_edge: 1003520}
+sampling: {temperature: 0.0, top_p: 1.0, max_tokens: 4096, seed: 0}   # room for the thinking block

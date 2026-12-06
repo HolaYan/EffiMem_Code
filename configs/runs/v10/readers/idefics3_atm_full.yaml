@@ -1,0 +1,9 @@
+# v10 (2026-10-28): main-table rows for the other readers. Same serve for the Full and the 8K text-ladder arm of a reader;
+# reader idefics3: Idefics3-8B-Llama3; max-model-len 131072 (Llama-3.1 positions; KV 131 KB/token), up to 80 images; tool_mode text (no tool-calling training). Image tokens from its own HF processor (longest edge 1092 -> 1603 per screenshot).
+name: v10_idefics3_atm_full
+serve: configs/serve/v10_idefics3.yaml
+dataset: configs/datasets/androtmem.yaml
+dataset_overrides: {protocol: agent}
+backend: openhands
+tool_mode: text
+policy: noop

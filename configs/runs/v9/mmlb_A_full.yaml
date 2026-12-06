@@ -1,0 +1,10 @@
+# v9 (2026-10-27): mmlb full history (noop; = v3/mmlb_full with the D1 crop guard), condition A (original Qwen3-VL-8B),
+# under the v9 serve of the pair (0.84 GPU memory, --enable-mm-embeds) with the v8 resource sampling. Reference arm.
+name: v9_mmlb_A_full
+serve: configs/serve/qwen3vl8b_dev1_v9A_embeds.yaml
+dataset: configs/datasets/mmlongbench_doc.yaml
+backend: openhands
+policy: noop
+tool_mode: native
+dataset_overrides:
+  crop_guard: 5

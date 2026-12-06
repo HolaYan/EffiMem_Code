@@ -1,0 +1,25 @@
+# v12 (2026-10-30): TRACE re-implementation (vagent/memory/history_trace.py; arXiv:2609.10297, code not released):
+# the paper's multi-step setting: current frame cropped to c = 50% of its native tokens at admission (prefix of pi +
+# stride repair), history frames to h = 10% (prefix + medoids, MKC); pi = instruction relevance x OmniParser-v2 layout
+# prior x novelty (greedy matching pursuit); sent as image_embeds. Same serve and dev 200 as the other comparators.
+# Deviation: kept rows on a compact grid (vLLM derives positions from the grid).
+name: v12_xldocbench_trace
+serve: configs/serve/qwen3vl8b_dev1_v9A_embeds.yaml
+dataset: configs/datasets/xldocbench.yaml
+dataset_overrides:
+  crop_guard: 5
+backend: openhands
+tool_mode: native
+policy: hist_trace
+policy_cfg:
+  c: 0.5           # paper's mild multi-step budget (c, h) = (50%, 10%)
+  h: 0.1
+  rho_cur: 0.2     # lightest repair doses of the paper's grids
+  rho_hist: 0.05
+  alpha_cap: 2.0
+  zeta: 1.0
+  tau: 1.0
+  vision_model: Qwen/Qwen3-VL-8B-Instruct
+  features: hf
+  layout: omniparser
+  trace_device: cuda

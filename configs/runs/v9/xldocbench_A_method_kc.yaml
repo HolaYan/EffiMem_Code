@@ -1,0 +1,20 @@
+# v9 (2026-10-27): xldocbench InPlace 8K with page text in budget + keep_cropped (= v7/xldocbench_method_kc: image -> text ->
+# placeholder, value order, batched low-water 0.5), condition A, under the v9 serve of the pair with the v8 resource
+# sampling and the nonzero placeholder cost.
+name: v9_xldocbench_A_method_kc
+serve: configs/serve/qwen3vl8b_dev1_v9A_embeds.yaml
+dataset: configs/datasets/xldocbench.yaml
+backend: openhands
+policy: hist_text
+policy_cfg:
+  budget: 8000
+  select: value
+  rewrite: batched
+  low_water: 0.5
+  old: pdf_text
+  xml_max_chars: 2000
+  text_in_budget: true
+  keep_cropped: true
+tool_mode: native
+dataset_overrides:
+  crop_guard: 5

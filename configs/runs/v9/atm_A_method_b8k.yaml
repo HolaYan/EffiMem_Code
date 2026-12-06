@@ -1,0 +1,18 @@
+# v9 (2026-10-27): AndroTMem InPlace 8K (v6/androtmem_method_b8k: image -> text -> placeholder, text in budget, value
+# order, batched low-water 0.5), condition A, under the v9 serve of the pair (0.84, --enable-mm-embeds) with the v8
+# resource sampling and the nonzero placeholder cost.
+name: v9_atm_A_method_b8k
+serve: configs/serve/qwen3vl8b_dev1_v9atmA_embeds.yaml
+dataset: configs/datasets/androtmem.yaml
+dataset_overrides:
+  protocol: agent
+backend: openhands
+tool_mode: native
+policy: hist_text
+policy_cfg:
+  budget: 8000
+  select: value
+  rewrite: batched
+  low_water: 0.5
+  old: xml_text
+  text_in_budget: true

@@ -1,0 +1,7 @@
+# Doc-length generalization (2026-10-18): full history (noop), as mmlb_doc_dev.yaml.
+name: longdocurl_full
+serve: configs/serve/qwen3vl8b_dev.yaml
+dataset: configs/datasets/longdocurl.yaml
+backend: openhands
+policy: noop
+tool_mode: native

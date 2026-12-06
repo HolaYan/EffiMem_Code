@@ -1,0 +1,13 @@
+# test split (2026-10-26): confirmation runs on the fixed test split (configs/splits/<dataset>.json, part=test; shares no cluster with the 200-item dev set). Same settings as the dev runs: serve v2 (batch-invariant, 131K), official scoring, format_error_skip off.
+# full history (reference).
+name: test_longdocurl_full
+serve: configs/serve/qwen3vl8b_dev1_v2.yaml
+dataset: configs/datasets/longdocurl.yaml
+backend: openhands
+policy: noop
+tool_mode: native
+dataset_overrides:
+  crop_guard: 5
+subset:
+  split: configs/splits/longdocurl.json   # fixed test split; overrides shuffle / limit
+  part: test

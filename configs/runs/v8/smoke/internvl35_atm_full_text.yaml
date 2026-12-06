@@ -1,0 +1,9 @@
+# v8 smoke (2026-10-26): internvl35 reader, AndroTMem full history (noop), tool_mode text, 3 tasks. Interface check only.
+name: v8smoke_internvl35_atm_full_text
+serve: configs/serve/internvl35_8b_dev1.yaml
+dataset: configs/datasets/androtmem.yaml
+dataset_overrides:
+  protocol: agent
+backend: openhands
+tool_mode: text
+policy: noop

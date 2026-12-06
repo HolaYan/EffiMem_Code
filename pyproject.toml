@@ -1,0 +1,32 @@
+[project]
+name = "vagent"
+version = "0.1.0"
+description = "EffiMem: Efficient Multimodal Agent Memory through Joint Fidelity and Cache Optimization"
+requires-python = ">=3.12"  # openhands-sdk requires 3.12+
+dependencies = [
+    "openhands-sdk==1.49.6",   # pinned (lock SDK version)
+    "httpx",
+    "aiohttp",
+    "pyyaml",
+    "pillow",
+    "imagehash",
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "pymupdf",
+    "rank_bm25",
+    "jsonschema",
+    "json_repair",
+    "jsonlines",               # AndroTMem official evaluator imports it
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+hf = ["transformers>=4.57", "torch", "torchvision", "peft>=0.15", "accelerate"]  # HFCounter (Qwen3-VL processor needs torchvision); vision LoRA (vagent/vision)
+dev = ["pytest", "fastapi", "uvicorn"]         # mock vLLM server + tests
+
+[tool.setuptools.packages.find]
+include = ["vagent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

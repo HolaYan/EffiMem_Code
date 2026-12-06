@@ -1,0 +1,24 @@
+# v8 reader panel (2026-10-26): Qwen3-VL-32B FP8 on TWO L40S (tensor parallel 2) for the agent protocol: full
+# AndroTMem histories exceed 50K tokens, which the single-GPU FP8 config (max-model-len 32768) cannot hold.
+# ~17 GB of weights per GPU leaves ~26 GB of KV per GPU. Same decoding/caching flags as qwen3vl8b_dev1_v2.yaml.
+# Submit with SB_GRES=gpu:l40s:2. Run with VLLM_BATCH_INVARIANT=1.
+model: Qwen/Qwen3-VL-32B-Instruct-FP8
+served_model_name: qwen3-vl-32b-fp8
+vllm_version: "0.30.0"
+host: 127.0.0.1
+replicas:
+  - {gpus: [0, 1], port: 8001}
+tensor_parallel_size: 2
+vision: {patch_size: 16, merge_size: 2}
+coord_system: rel1000
+mm_processor_kwargs: {max_pixels: 1003520, min_pixels: 3136}
+limit_mm_per_prompt: {image: 80}
+allowed_local_media_path: .
+args:
+  max-model-len: 131072
+  gpu-memory-utilization: 0.92
+  enable-prefix-caching: true
+  enable-prompt-tokens-details: true
+  enable-auto-tool-choice: true
+  tool-call-parser: hermes
+  seed: 0

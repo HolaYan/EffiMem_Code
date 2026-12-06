@@ -1,0 +1,11 @@
+# v10 (2026-10-28): matched-budget comparators and the Full+T reference on Qwen3-VL-8B (condition A), same serve, items and
+# evaluation as the v9 Full / 8K text-ladder pair. FIFO = recent-first eviction to the placeholder; thumb = the same batched
+# allocator with a ~64-token thumbnail as the middle rung (charged to the budget); fullT = every history image plus its text.
+name: v10_atm_A_thumb_recent_b8k
+serve: configs/serve/qwen3vl8b_dev1_v9atmA_embeds.yaml
+dataset: configs/datasets/androtmem.yaml
+dataset_overrides: {protocol: agent}
+backend: openhands
+tool_mode: native
+policy: hist_thumb_ladder
+policy_cfg: {budget: 8000, select: recent, rewrite: batched, low_water: 0.5, thumb_tokens: 64}

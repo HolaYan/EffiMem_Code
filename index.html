@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f6f7f3" />
+<meta name="description" content="EffiMem: Efficient Multimodal Agent Memory through Joint Fidelity and Cache Optimization." />
+<title>EffiMem — Efficient Multimodal Agent Memory</title>
+<link rel="canonical" href="https://holayan.github.io/EffiMem_Code/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f3;
+  --paper:#ffffff;
+  --ink:#172321;
+  --muted:#63726d;
+  --line:#dfe6df;
+  --soft:#eef4ef;
+  --soft2:#f8faf8;
+  --teal:#116c61;
+  --teal2:#d8eee7;
+  --teal3:#eaf7f2;
+  --amber:#dca15c;
+  --lav:#6f68aa;
+  --slate:#aab7b0;
+  --shadow:0 14px 50px rgba(17,49,42,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at top,#fbfcfa 0%,var(--bg) 55%);color:var(--ink);font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 30px}
+.topbar{position:sticky;top:0;z-index:30;height:74px;border-bottom:1px solid rgba(223,230,223,.7);backdrop-filter:blur(16px);background:rgba(246,247,243,.85)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font:800 20px Manrope,sans-serif;letter-spacing:-.04em}
+.brand-icon{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,#127969,#0c5f55);display:grid;place-items:center;color:#fff;font:700 17px 'DM Mono',monospace;box-shadow:0 8px 20px rgba(17,108,97,.24)}
+.navlinks{display:flex;align-items:center;gap:20px;font-size:13px;font-weight:700;color:var(--muted)}
+.navlinks a:hover,.footer a:hover{color:var(--teal)}
+.navcta{padding:10px 14px;border:1px solid #cfdbd2;border-radius:10px;background:#fff}
+.hero{padding:92px 0 42px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:999px;filter:blur(70px);opacity:.55;pointer-events:none}
+.hero::before{width:260px;height:260px;background:#dff2ec;left:-60px;top:20px}
+.hero::after{width:240px;height:240px;background:#f3e6d3;right:-40px;top:30px}
+.eyebrow{font:600 11px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.eyebrow span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#19a384;margin-right:8px;vertical-align:1px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) 420px;gap:34px;align-items:center}
+.hero-copy h1{font:800 clamp(42px,5.8vw,78px)/1.05 Manrope,sans-serif;letter-spacing:-.07em;margin:18px 0 14px;max-width:760px}
+.hero-copy h1 em{font-style:normal;color:var(--teal)}
+.subtitle{font-size:19px;line-height:1.72;color:#50615c;max-width:760px;margin:0}
+.authors{margin-top:20px;color:#5b6965;font-size:13px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 18px;border-radius:12px;border:1px solid #cfdbd2;background:#fff;font-size:13px;font-weight:700;transition:transform .2s ease,background .2s ease,box-shadow .2s ease;box-shadow:0 4px 18px rgba(17,49,42,.03)}
+.btn:hover{transform:translateY(-2px);background:#f3faf7;box-shadow:0 12px 30px rgba(17,49,42,.07)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.primary:hover{background:#0b5a50}
+.tagrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.tag{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 12px;background:#eef2ee;border:1px solid #dfe7df;color:#60706a;font:600 11px 'DM Mono',monospace}
+.hero-panel{background:linear-gradient(155deg,#ffffff 0%,#f1f7f3 100%);border:1px solid #dce4de;border-radius:22px;box-shadow:var(--shadow);padding:22px;position:relative;overflow:hidden}
+.hero-panel::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.48),transparent 45%);pointer-events:none}
+.panel-kicker{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;color:#768681;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
+.pipeline{margin-top:18px;display:grid;gap:14px}
+.pipeline-step{position:relative;padding:16px 16px 16px 64px;border-radius:16px;background:rgba(255,255,255,.82);border:1px solid #dbe7df;min-height:90px;overflow:hidden}
+.pipeline-step.active{border-color:#b6dacf;box-shadow:0 8px 25px rgba(17,108,97,.08)}
+.pipeline-step .bubble{position:absolute;left:16px;top:17px;width:34px;height:34px;border-radius:12px;background:var(--teal3);display:grid;place-items:center;color:var(--teal);font:700 13px 'DM Mono',monospace}
+.pipeline-step strong{display:block;font:800 14px Manrope,sans-serif;letter-spacing:-.03em;margin-bottom:6px}
+.pipeline-step p{font-size:12px;line-height:1.65;color:#5f6e68;margin:0}
+.scanline{position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,transparent 0%,rgba(17,108,97,.45) 15%,rgba(17,108,97,.9) 50%,rgba(17,108,97,.45) 85%,transparent 100%);transform:translateX(-100%);animation:scan 4.4s linear infinite}
+@keyframes scan{to{transform:translateX(100%)}}
+.metrics-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.micro{padding:12px;border-radius:14px;border:1px solid #dfe8e0;background:rgba(255,255,255,.88)}
+.micro .v{font:800 25px Manrope,sans-serif;letter-spacing:-.06em;color:var(--teal)}
+.micro span{display:block;font-size:11px;color:#73827c;line-height:1.5;margin-top:5px}
+section{padding:84px 0;border-top:1px solid rgba(223,230,223,.9)}
+.section-grid{display:grid;grid-template-columns:245px minmax(0,1fr);gap:56px}
+.section-side{position:sticky;top:108px;align-self:start}
+.num{font:500 12px 'DM Mono',monospace;letter-spacing:.08em;color:var(--teal)}
+.section-side h2{font:800 29px/1.15 Manrope,sans-serif;letter-spacing:-.05em;margin:14px 0}
+.section-side p{font-size:12px;line-height:1.75;color:#7b8984;margin:0}
+.bodycopy{font-size:16px;line-height:1.88;color:#4d5f59}
+.bodycopy p{margin:0 0 18px}
+.bodycopy strong{color:#213832}
+.quote{margin:28px 0;padding:26px 28px;border-left:3px solid var(--teal);background:#e9f3ed;border-radius:0 14px 14px 0;color:#295147;font:700 19px/1.5 Manrope,sans-serif;letter-spacing:-.03em}
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.metric{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px 20px;box-shadow:0 6px 24px rgba(17,49,42,.03)}
+.metric .value{font:800 clamp(24px,3vw,38px)/1.05 Manrope,sans-serif;letter-spacing:-.07em;color:var(--teal)}
+.metric h4{font-size:12px;margin:12px 0 8px;color:#233b35}
+.metric p{margin:0;font-size:11px;line-height:1.6;color:#788680}
+.caption{font-size:11px;line-height:1.6;color:#859089}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.reveal.visible{opacity:1;transform:none}
+.method-stage{display:grid;grid-template-columns:minmax(0,1.1fr) 340px;gap:20px;align-items:start}
+.visual-board{position:sticky;top:106px;border-radius:24px;background:linear-gradient(180deg,#ffffff 0%,#f3f8f5 100%);border:1px solid #dce4de;box-shadow:var(--shadow);padding:26px;min-height:580px;overflow:hidden}
+.board-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.board-head strong{font:800 19px Manrope,sans-serif;letter-spacing:-.04em}
+.board-head span{font:11px 'DM Mono',monospace;color:#76857f}
+.stage-progress{display:flex;gap:8px;margin-bottom:18px}
+.stage-progress button{appearance:none;border:1px solid #d8e1db;background:#fff;color:#6d7a75;border-radius:999px;padding:7px 11px;font:600 11px 'DM Mono',monospace;cursor:pointer;transition:.2s}
+.stage-progress button.active{background:var(--teal);border-color:var(--teal);color:#fff}
+.stage-viewport{position:relative;height:455px;border-radius:20px;background:radial-gradient(circle at top,#fbfdfb 0%,#eff6f1 60%,#edf4ef 100%);border:1px solid #dfe8e1;overflow:hidden}
+.stage{position:absolute;inset:0;padding:24px;opacity:0;transform:translateY(12px) scale(.985);pointer-events:none;transition:opacity .45s ease,transform .45s ease}
+.stage.active{opacity:1;transform:none;pointer-events:auto}
+.stage-title{font:800 23px Manrope,sans-serif;letter-spacing:-.05em;margin:0 0 6px}
+.stage-sub{font-size:13px;line-height:1.65;color:#6c7a75;max-width:500px}
+.stage-note{position:absolute;left:24px;right:24px;bottom:20px;padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.78);backdrop-filter:blur(10px);border:1px solid #d9e4dd;font-size:12px;line-height:1.6;color:#50615c}
+.stepcards{display:grid;gap:12px}
+.stepcard{position:relative;padding:18px;border-radius:18px;border:1px solid #dce4de;background:#fff;cursor:pointer;transition:.25s box-shadow,.25s transform,.25s border-color;box-shadow:0 6px 24px rgba(17,49,42,.03)}
+.stepcard:hover{transform:translateY(-2px)}
+.stepcard.active{border-color:#badccf;box-shadow:0 12px 32px rgba(17,108,97,.1)}
+.stepcard .k{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:10px;background:#ebf5f0;color:var(--teal);font:700 12px 'DM Mono',monospace;margin-bottom:10px}
+.stepcard h3{font:800 17px Manrope,sans-serif;letter-spacing:-.04em;margin:0 0 8px}
+.stepcard p{font-size:13px;line-height:1.75;color:#62706a;margin:0}
+.stepcard ul{padding-left:18px;margin:12px 0 0;color:#566662;font-size:12px;line-height:1.7}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.ctrl-group{display:flex;gap:8px}
+.ctrl-btn{appearance:none;border:1px solid #d8e1db;background:#fff;padding:10px 13px;border-radius:12px;font-size:12px;font-weight:700;cursor:pointer;color:#42544f}
+.ctrl-btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.auto-label{display:flex;align-items:center;gap:8px;font-size:12px;color:#6c7b76}
+.auto-label input{accent-color:var(--teal)}
+.vision-stack{position:absolute;left:32px;top:120px;width:190px;height:220px}
+.screen{position:absolute;left:0;right:0;margin:auto;width:150px;height:188px;border-radius:20px;background:#fff;border:1px solid #d6e1da;box-shadow:0 15px 30px rgba(23,35,33,.08);padding:14px;overflow:hidden;transform-origin:center}
+.screen.s1{transform:translateX(-28px) translateY(24px) rotate(-8deg)}
+.screen.s2{transform:translateX(0) translateY(0) rotate(0deg);z-index:2}
+.screen.s3{transform:translateX(28px) translateY(24px) rotate(8deg)}
+.screen .top{height:22px;border-radius:8px;background:#dff1eb;margin-bottom:10px}
+.screen .hero1{height:62px;border-radius:12px;background:linear-gradient(135deg,#f0d9b8,#f7f0df);margin-bottom:10px;position:relative;overflow:hidden}
+.screen .hero1::after{content:"";position:absolute;inset:12px auto auto 12px;width:66%;height:10px;background:#fff6ee;border-radius:999px;box-shadow:0 16px 0 #fff6ee,0 32px 0 #fff6ee}
+.screen .txt{height:6px;border-radius:999px;background:#d7dfda;margin:8px 0}
+.compress-arrow{position:absolute;left:220px;top:205px;width:120px;height:18px;border-radius:999px;background:linear-gradient(90deg,rgba(17,108,97,.08),rgba(17,108,97,.75));}
+.compress-arrow::after{content:"";position:absolute;right:-2px;top:50%;transform:translateY(-50%);border:10px solid transparent;border-left-color:rgba(17,108,97,.9)}
+.feature-stack{position:absolute;right:42px;top:140px;width:150px}
+.feat-chip{height:28px;border-radius:9px;background:#d7ece5;margin:10px 0;transform-origin:left;animation:grow 2.7s ease-in-out infinite}
+.feat-chip:nth-child(2){width:84%;background:#e8e5d8;animation-delay:.2s}
+.feat-chip:nth-child(3){width:66%;background:#e5e4f5;animation-delay:.4s}
+.feat-chip:nth-child(4){width:42%;background:#f2e3de;animation-delay:.6s}
+@keyframes grow{0%,100%{transform:scaleX(.72);opacity:.78}50%{transform:scaleX(1);opacity:1}}
+.lora-pill{position:absolute;left:258px;top:126px;padding:11px 16px;border-radius:999px;background:#fff;border:1px solid #d6e1db;box-shadow:0 10px 25px rgba(17,49,42,.07);font:700 12px 'DM Mono',monospace;color:#2b5a4f}
+.keepfull{position:absolute;right:26px;top:94px;padding:8px 12px;border-radius:999px;background:#116c61;color:#fff;font:700 11px 'DM Mono',monospace;box-shadow:0 8px 18px rgba(17,108,97,.2)}
+.glow-ring{position:absolute;left:258px;top:112px;width:94px;height:50px;border-radius:999px;border:2px dashed rgba(17,108,97,.38);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(.95);opacity:.65}50%{transform:scale(1.05);opacity:1}}
+.slot-board{position:absolute;left:26px;right:26px;top:146px;height:150px;display:grid;grid-template-columns:repeat(7,1fr);gap:9px;align-items:end}
+.slot{height:94px;border-radius:14px;border:1px solid #d9e3dc;background:#fff;padding:10px;position:relative;overflow:hidden;box-shadow:0 8px 20px rgba(17,49,42,.04)}
+.slot::before{content:"";position:absolute;inset:auto 8px 8px 8px;height:8px;border-radius:999px;background:#e2e8e4}
+.slot.full::before{background:#d6eee6}.slot.compact::before{background:#e8e5d8}.slot.text::before{background:#e4e4f4}.slot.ph::before{background:#f0efee}
+.slot label{font:600 10px 'DM Mono',monospace;color:#6f7b77}
+.slot b{display:block;font:800 16px Manrope,sans-serif;letter-spacing:-.04em;margin-top:20px;color:#223c35}
+.boundary{position:absolute;top:134px;bottom:128px;left:55%;width:3px;border-radius:999px;background:linear-gradient(180deg,rgba(220,161,92,0),rgba(220,161,92,.9),rgba(220,161,92,0));box-shadow:0 0 0 12px rgba(220,161,92,.12);animation:sweep 4.2s ease-in-out infinite}
+@keyframes sweep{0%,100%{left:28%}50%{left:62%}}
+.plan-card{position:absolute;left:26px;bottom:78px;width:235px;padding:16px;border-radius:18px;background:#fff;border:1px solid #d8e2db;box-shadow:0 12px 26px rgba(17,49,42,.06)}
+.plan-card strong{display:block;font:800 16px Manrope,sans-serif;margin-bottom:8px}
+.plan-card .eq{font:600 14px 'DM Mono',monospace;color:#2f5f54;background:#f1f6f2;border:1px solid #e0e9e2;border-radius:12px;padding:11px;margin-top:8px;white-space:nowrap;overflow:auto}
+.gauge-wrap{position:absolute;right:28px;bottom:74px;display:grid;gap:10px;width:180px}
+.gauge{padding:12px;border-radius:16px;background:rgba(255,255,255,.88);border:1px solid #d9e4dd}
+.gauge-head{display:flex;justify-content:space-between;font-size:11px;color:#61716b;font-weight:700;margin-bottom:8px}
+.gtrack{height:10px;border-radius:999px;background:#edf1ed;overflow:hidden}
+.gfill{height:100%;border-radius:999px;background:linear-gradient(90deg,#9fd1c1,#116c61);animation:load1 3s ease-in-out infinite}
+.gfill.alt{background:linear-gradient(90deg,#f4d3a6,#dca15c);animation:load2 3s ease-in-out infinite}
+@keyframes load1{0%,100%{width:64%}50%{width:81%}}
+@keyframes load2{0%,100%{width:46%}50%{width:68%}}
+.cache-board{position:absolute;left:24px;right:24px;top:152px}
+.cache-legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;font:600 10px 'DM Mono',monospace;color:#6a7b74}
+.cache-legend span{display:inline-flex;align-items:center;gap:6px}
+.cache-legend i{display:inline-block;width:12px;height:12px;border-radius:4px}
+.kv-row{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
+.kv{height:90px;border-radius:14px;border:1px solid #dce4de;background:#fff;position:relative;overflow:hidden;box-shadow:0 8px 22px rgba(17,49,42,.04)}
+.kv.reuse{background:linear-gradient(180deg,#f6fcf8,#edf7f2)}
+.kv.rebuild{background:linear-gradient(180deg,#fffaf2,#fff1d8)}
+.kv.current{background:linear-gradient(180deg,#136f63,#0d5a51);border-color:#0d5a51}
+.kv::after{content:attr(data-label);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 11px 'DM Mono',monospace;color:#5d7068;text-align:center}
+.kv.current::after{color:#fff}
+.kv.reuse::before,.kv.rebuild::before{content:"";position:absolute;left:0;right:0;bottom:0;height:0;background:rgba(17,108,97,.12);animation:rise 2.8s ease-in-out infinite}
+.kv.rebuild::before{background:rgba(220,161,92,.28);animation-delay:.2s}
+@keyframes rise{0%,100%{height:18%}50%{height:82%}}
+.prefix-tag,.suffix-tag{position:absolute;top:104px;padding:8px 12px;border-radius:999px;font:700 11px 'DM Mono',monospace}
+.prefix-tag{left:28px;background:#e8f5ef;color:#1d705c}
+.suffix-tag{right:28px;background:#fff1da;color:#9a6b28}
+.cache-arrow{position:absolute;left:54%;top:276px;width:190px;height:70px;border:2px dashed rgba(220,161,92,.5);border-left:none;border-radius:0 24px 24px 0}
+.cache-arrow::after{content:"One shared suffix rebuild";position:absolute;right:12px;bottom:-28px;font:700 11px 'DM Mono',monospace;color:#8e6d39}
+.summary-box{margin-top:28px;border:1px solid #dfe6df;border-radius:18px;background:#fff;padding:20px 22px;box-shadow:0 6px 24px rgba(17,49,42,.03)}
+.summary-box h3{font:800 18px Manrope,sans-serif;letter-spacing:-.04em;margin:0 0 10px}
+.summary-box p{font-size:13px;line-height:1.75;color:#60706a;margin:0}
+.demo{margin-top:26px;border:1px solid #dce3dc;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 6px 24px rgba(17,49,42,.03)}
+.demo-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;background:#f1f5f1;border-bottom:1px solid #e2e9e2}
+.demo-head strong{font-size:13px}.demo-head span{font:11px 'DM Mono',monospace;color:#788781}
+.demo-content{padding:22px}
+.demo label{display:block;font-size:12px;font-weight:700;color:#4b6058}
+.demo input{width:100%;accent-color:var(--teal);margin:14px 0}
+.memory-rows{display:flex;gap:8px;align-items:stretch;margin:18px 0}
+.mem-cell{flex:1;min-width:0;border-radius:9px;border:1px solid #dbe3da;min-height:74px;padding:12px 6px;text-align:center;font:600 9px 'DM Mono',monospace;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;transition:.25s transform,.25s box-shadow}
+.mem-cell:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(17,49,42,.05)}
+.mem-cell.full{background:#e5f3e9;color:#287454}.mem-cell.compact{background:#e9eef9;color:#536a9e}.mem-cell.text{background:#fff2e0;color:#9c6c24}.mem-cell.ph{background:#f0f0ef;color:#8b928d}.mem-cell.current{background:#1a7063;color:#fff}
+.mem-cell b{font-size:18px}
+.demo-foot{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#75847e}
+.demo-foot strong{color:var(--teal)}
+.method-equation{font:600 16px 'DM Mono',monospace;color:#355d52;text-align:center;background:#f0f5f1;padding:20px 10px;border:1px solid #dfebe2;border-radius:14px;overflow-x:auto;white-space:nowrap;margin:20px 0}
+.bench-tabs{display:flex;gap:10px;margin-bottom:18px}
+.tab{appearance:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:12px;color:#61736b;cursor:pointer}
+.tab.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.benchmark{border:1px solid var(--line);background:#fff;border-radius:16px;padding:24px;box-shadow:0 6px 24px rgba(17,49,42,.03)}
+.benchmark h3{font:800 18px Manrope,sans-serif;letter-spacing:-.04em;margin:0 0 6px}
+.benchmark p{margin:0 0 20px;font-size:12px;color:#6b7a72}
+.bar-row{display:grid;grid-template-columns:125px 1fr 55px;align-items:center;gap:12px;margin:17px 0;font-size:12px}.bar-row span{color:#58685f}
+.bartrack{height:16px;border-radius:999px;background:#edf1ed;overflow:hidden}.barfill{height:100%;border-radius:999px;background:#b2c7bd;transition:width .3s}.barfill.accent{background:var(--teal)}
+.bar-row b{text-align:right;font:600 11px 'DM Mono',monospace}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12px;background:#fff}th,td{padding:15px 13px;text-align:left;border-bottom:1px solid #e4eae3}th{font-size:11px;color:#65746a;background:#f1f5f0}td{color:#52645b}tr:last-child td{border:0}td strong{color:var(--teal)}
+.endnote{padding:24px 27px;border:1px solid #dce7db;background:#fff;border-radius:15px;margin-top:24px;box-shadow:0 6px 24px rgba(17,49,42,.03)}
+.endnote h3{font:800 18px Manrope,sans-serif;letter-spacing:-.04em;margin:0 0 8px}.endnote p{font-size:13px;line-height:1.75;color:#62706a;margin:0}
+.footer{padding:26px 0 34px;border-top:1px solid var(--line)}.footrow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#73827d}.footrow b{color:#1d302c}
+@media (max-width: 1080px){
+  .hero-grid,.method-stage{grid-template-columns:1fr}
+  .hero-panel{max-width:700px}
+  .visual-board{position:relative;top:auto;min-height:unset}
+}
+@media (max-width: 900px){
+  .section-grid{grid-template-columns:1fr;gap:26px}
+  .section-side{position:relative;top:auto}
+  .metric-grid,.metrics-strip{grid-template-columns:1fr}
+}
+@media (max-width: 760px){
+  .wrap{padding:0 18px}
+  .navlinks{display:none}
+  .hero{padding-top:64px}
+  .hero-copy h1{font-size:40px}
+  .subtitle{font-size:17px}
+  section{padding:64px 0}
+  .stage-viewport{height:560px}
+  .vision-stack{left:18px;top:145px;transform:scale(.88);transform-origin:top left}
+  .compress-arrow{left:155px;top:250px;width:92px}
+  .feature-stack{right:18px;top:287px;width:132px}
+  .lora-pill{left:146px;top:135px}
+  .glow-ring{left:144px;top:123px}
+  .keepfull{right:18px;top:126px}
+  .slot-board{top:176px;gap:6px}
+  .slot b{font-size:13px}
+  .boundary{top:162px;bottom:166px}
+  .plan-card{position:absolute;left:18px;right:18px;bottom:128px;width:auto}
+  .gauge-wrap{position:absolute;left:18px;right:18px;bottom:18px;width:auto}
+  .cache-board{top:168px}
+  .kv-row{grid-template-columns:repeat(5,1fr)}
+  .prefix-tag,.suffix-tag{top:128px}
+  .cache-arrow{left:58%;top:372px;width:110px;height:52px}
+  .memory-rows{overflow-x:auto;padding-bottom:8px}
+  .mem-cell{min-width:78px}
+}
+
+/* ---- EffiMem architecture — editorial light theme aligned with project page ---- */
+.section-grid > *,.section-grid,.bodycopy{min-width:0}
+@media(max-width:900px){.section-grid{grid-template-columns:minmax(0,1fr)}}
+.effi-hero{padding:84px 0 70px;overflow:hidden}
+.intro-centered{text-align:center;position:relative;z-index:1}
+.intro-centered h1{font:800 clamp(43px,5.1vw,70px)/1.12 Manrope,sans-serif;letter-spacing:-.066em;max-width:1040px;margin:19px auto 18px}
+.intro-centered h1 em{font-style:normal;color:var(--teal)}
+.intro-centered .subtitle{margin:0 auto;max-width:800px;font-size:18px;line-height:1.75}
+.intro-centered .authors{margin-top:17px}
+.intro-centered .hero-actions,.intro-centered .tagrow{justify-content:center}
+.arch-container{max-width:1040px;margin:48px auto 0;position:relative}
+.architecture-frame{
+  --arch-paper:#fff;
+  --arch-ink:#243731;
+  --arch-muted:#70827b;
+  --arch-line:#dbe5de;
+  --arch-accent:#116c61;
+  --arch-soft:#eaf5ef;
+  background:var(--arch-paper);border:1px solid #dce5de;border-radius:19px;
+  color:var(--arch-ink);overflow:hidden;
+  box-shadow:0 14px 42px rgba(27,64,52,.065),0 1px 2px rgba(27,64,52,.03);
+}
+.arch-head{height:64px;border-bottom:1px solid var(--arch-line);display:flex;align-items:center;justify-content:space-between;gap:15px;padding:0 29px;background:#fff}
+.arch-kicker{display:flex;align-items:center;gap:11px;font:600 11px 'DM Mono',monospace;letter-spacing:.11em;color:#687c74}
+.arch-kicker strong{color:#1a6559;font-weight:700}.arch-kicker .slash{color:#91a7a0}
+.arch-live{display:flex;align-items:center;gap:8px;color:#7e9189;font:600 10px 'DM Mono',monospace;letter-spacing:.08em}
+.arch-led{width:7px;height:7px;background:#258d7c;border-radius:50%;box-shadow:0 0 0 4px rgba(37,141,124,.10);animation:arch-led-pulse 2.3s ease-in-out infinite}
+@keyframes arch-led-pulse{50%{opacity:.45;box-shadow:0 0 0 7px rgba(37,141,124,.05)}}
+.arch-graphic{position:relative;background:radial-gradient(ellipse at 45% 35%,#ffffff 0%,#fafcf9 56%,#f4f8f4 100%);overflow:hidden}
+.arch-svg{display:block;width:100%;height:auto;min-height:380px;user-select:none}
+.arch-svg text{font-family:'DM Sans',sans-serif}
+.arch-svg .mono{font-family:'DM Mono',monospace;letter-spacing:.06em}
+.arch-svg .arch-node{transition:opacity .5s,filter .5s}
+.arch-svg .arch-node .node-rect{stroke:#cbdcd2;stroke-width:1.6;fill:#fff;transition:stroke .5s,fill .5s,stroke-width .5s}
+.arch-svg .arch-node.active .node-rect{stroke:#168372;stroke-width:2.25;fill:#edf8f2;filter:drop-shadow(0px 3px 7px rgba(22,131,114,.12))}
+.arch-svg .arch-node.active .node-label{fill:#164f46}
+.arch-svg .node-label{font-weight:700;font-size:17px;fill:#223b34}
+.arch-svg .node-meta{font-size:11px;fill:#758980}
+.arch-svg .node-index{font:600 11px 'DM Mono',monospace;fill:#317e6e;letter-spacing:.08em}
+.arch-svg .arch-link{fill:none;stroke:#91b5a8;stroke-width:2;opacity:.85;marker-end:url(#arch-arrow)}
+.arch-svg .arch-link.active{stroke:#278d7b;stroke-width:2.6;opacity:1;filter:none;stroke-dasharray:9 11;animation:arch-flow 1s linear infinite}
+@keyframes arch-flow{to{stroke-dashoffset:-40}}
+.arch-svg .source-frame{fill:#ffffff;stroke:#cbdcd5;stroke-width:1.2;transition:fill .6s,stroke .6s}
+.arch-svg .tile .tile-body{fill:#f6faf7;stroke:#c6d9cf;stroke-width:1.35;transition:fill .7s ease,stroke .7s ease}
+.arch-svg .tile .tile-top{fill:#a3c5b8;transition:fill .7s}
+.arch-svg .tile .tile-level{font:600 12px 'DM Mono',monospace;fill:#26564c;transition:fill .7s}
+.arch-svg .tile .tile-num{font:500 10px 'DM Mono',monospace;fill:#738c82}
+.arch-svg .tile.t-full .tile-body{fill:#e9f5ed;stroke:#a7cec0}
+.arch-svg .tile.t-full .tile-top{fill:#70b19c}
+.arch-svg .tile.t-vis .tile-body{fill:#e9f3f7;stroke:#9dc5cf}
+.arch-svg .tile.t-vis .tile-top{fill:#6da5b2}
+.arch-svg .tile.t-text .tile-body{fill:#fbf2e4;stroke:#e2c9a5}
+.arch-svg .tile.t-text .tile-top{fill:#c5a06d}
+.arch-svg .tile.t-ph .tile-body{fill:#f0f2f1;stroke:#c6d0cc}
+.arch-svg .tile.t-ph .tile-top{fill:#a5b2ac}
+.arch-svg .tile.current .tile-body{fill:#d9f0e8;stroke:#1d8676;stroke-width:2.2}
+.arch-svg .tile.current .tile-top{fill:#218a78}
+.arch-svg .tile.current .tile-level{fill:#155b4f}
+.arch-svg .arch-boundary,.arch-svg .boundary-caption,.arch-svg .arch-cache-groups{opacity:0;transition:opacity .45s}
+.architecture-frame[data-phase="2"] .arch-boundary,.architecture-frame[data-phase="2"] .boundary-caption,
+.architecture-frame[data-phase="3"] .arch-boundary,.architecture-frame[data-phase="3"] .boundary-caption{opacity:1}
+.architecture-frame[data-phase="3"] .arch-cache-groups{opacity:1}
+.arch-svg .arch-boundary .boundary-main{stroke:#bd8850;stroke-width:2.5;stroke-dasharray:7 5;animation:arch-boundary-motion 1.8s linear infinite}
+@keyframes arch-boundary-motion{to{stroke-dashoffset:24}}
+.arch-svg .result-badge{transition:opacity .5s}
+.architecture-frame[data-phase="0"] .result-badge{opacity:.48}
+.architecture-frame[data-phase="3"] .result-badge{opacity:1}
+.arch-svg .tiny-signal{fill:#278d7c;filter:none}
+.arch-svg .signal-track{fill:none;stroke:#8bb9ac;stroke-width:1.6;stroke-dasharray:3 12;opacity:.3}
+.architecture-frame[data-phase="0"] .arch-emphasis{opacity:.15}
+.arch-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--arch-line);background:#f9fbf8}
+.arch-step{border:0;border-right:1px solid #e1e8e2;background:transparent;color:#71837b;text-align:left;padding:17px 18px 16px;cursor:pointer;position:relative;min-height:83px;transition:background .25s,color .25s}
+.arch-step:last-child{border-right:0}
+.arch-step:hover{background:#f1f7f3;color:#2f5e53}
+.arch-step.active{background:#eaf4ed;color:#174c42}
+.arch-step:focus-visible,.arch-button:focus-visible{outline:2px solid #168372;outline-offset:-3px}
+.arch-step.active:before{content:"";height:3px;position:absolute;left:0;right:0;top:0;background:#1d8b79}
+.arch-step span{display:block;font:600 10px 'DM Mono',monospace;color:#34816f;letter-spacing:.1em;margin-bottom:7px}
+.arch-step strong{font:700 12px 'DM Sans',sans-serif;line-height:1.4}
+.arch-footer{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:19px 26px;background:#fff;border-top:1px solid var(--arch-line)}
+.arch-caption{flex:1;min-width:0}
+.arch-caption strong{display:block;font:700 13px Manrope,sans-serif;color:#244238;letter-spacing:-.015em;margin-bottom:5px}
+.arch-caption p{font-size:12px;line-height:1.6;color:#72817b;margin:0;max-width:800px;min-height:20px}
+.arch-transport{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.arch-button{appearance:none;border:1px solid #cfded4;color:#466458;background:#fff;padding:10px 15px;border-radius:9px;cursor:pointer;font:700 11px 'DM Mono',monospace;white-space:nowrap;transition:.2s}
+.arch-button:hover{background:#f0f8f3;border-color:#a6c9b7}
+.arch-button.primary{color:#fff;background:#116c61;border-color:#116c61}
+.arch-button.primary:hover{background:#0b5b53}
+.arch-note{text-align:center;font-size:11px;color:#7c8a83;line-height:1.65;margin-top:15px}
+@media(max-width:900px){.intro-centered h1{font-size:clamp(36px,6vw,58px)}.arch-graphic{overflow-x:auto}.arch-svg{min-width:880px}.arch-head{padding:0 18px}.arch-footer{flex-direction:column;align-items:stretch;gap:15px}.arch-transport{justify-content:flex-end}}
+@media(max-width:600px){.effi-hero{padding-top:58px}.intro-centered h1{font-size:38px}.arch-container{padding:0 12px;margin-top:35px}.arch-head{height:56px}.arch-live{display:none}.arch-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.arch-step{min-height:74px;padding:14px}.arch-footer{padding:16px}.arch-graphic:after{content:'Swipe to explore →';position:absolute;right:15px;bottom:8px;font:10px 'DM Mono',monospace;color:#3b7567;background:#eaf5ef;border:1px solid #cfe4d7;padding:7px 10px;border-radius:8px;pointer-events:none;opacity:.94}}
+@media(prefers-reduced-motion:reduce){.arch-svg .arch-link.active,.arch-svg .arch-boundary .boundary-main,.arch-led{animation:none!important}.arch-svg *, .arch-step{transition:none!important}}
+
+/* ---- Method layout fix: diagram, caption and headings have independent space ---- */
+#method .section-grid{display:block}
+#method .section-side{position:static;margin:0 0 30px;max-width:790px}
+#method .section-side h2{max-width:none}
+#method .section-side p{max-width:720px;font-size:13px}
+#method .method-stage{grid-template-columns:minmax(0,1fr) 328px;gap:22px}
+#method .visual-board{min-width:0;min-height:unset;padding:24px}
+#method .stage-viewport{height:580px;overflow:hidden}
+#method .stage{padding:22px;display:flex;flex-direction:column;overflow:hidden;visibility:hidden;transition:opacity .28s ease,transform .28s ease}
+#method .stage.active{visibility:visible}
+#method .stage-title{flex:0 0 auto;font-size:22px;line-height:1.25;margin:0 0 10px}
+#method .stage-sub{flex:0 0 auto;font-size:13px;line-height:1.65;margin:0 0 14px;max-width:620px}
+#method .stage-art{flex:1 1 auto;min-height:255px;max-height:290px;width:100%;position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#accaba transparent}
+#method .stage-art-inner{position:relative;width:630px;height:255px;max-width:none;transform:scale(var(--method-art-scale,1));transform-origin:top left}
+#method .stage-note{flex:0 0 auto;position:static;inset:auto;margin:auto 0 0;padding:13px 15px;line-height:1.6;font-size:12px}
+#method .stage-art .vision-stack{top:12px;left:40px}
+#method .stage-art .compress-arrow{top:112px;left:235px;width:86px}
+#method .stage-art .lora-pill{top:36px;left:247px}
+#method .stage-art .glow-ring{top:22px;left:247px}
+#method .stage-art .feature-stack{top:61px;right:54px;width:170px}
+#method .stage-art .keepfull{top:12px;right:44px}
+#method .stage-art .slot-board{left:0;right:0;top:12px;height:95px;gap:8px;align-items:stretch}
+#method .stage-art .slot{height:94px;border-radius:11px;padding:9px 7px}
+#method .stage-art .slot b{font-size:12px;line-height:1.2;margin-top:16px;overflow-wrap:anywhere}
+#method .stage-art .slot label{font-size:10px}
+#method .stage-art .boundary{top:2px;bottom:3px}
+#method .stage-art .plan-card{left:0;bottom:3px;width:340px;padding:13px;font-size:12px;line-height:1.45;border-radius:14px}
+#method .stage-art .plan-card strong{margin-bottom:5px;font-size:14px}
+#method .stage-art .plan-card .eq{margin-top:6px;padding:8px 9px;font-size:12px}
+#method .stage-art .gauge-wrap{bottom:4px;left:auto;right:0;width:225px;gap:7px}
+#method .stage-art .gauge{padding:9px 10px;border-radius:12px}
+#method .stage-art .cache-board{left:0;right:0;top:44px}
+#method .stage-art .kv-row{grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+#method .stage-art .kv{height:80px;border-radius:10px}
+#method .stage-art .kv::after{font-size:10px}
+#method .stage-art .prefix-tag,#method .stage-art .suffix-tag{top:0}
+#method .stage-art .prefix-tag{left:0}
+#method .stage-art .suffix-tag{right:0}
+#method .stage-art .cache-arrow{top:164px;left:52%;height:35px;width:200px}
+#method .stage-art .cache-arrow::after{bottom:-25px}
+#method .stepcard{padding:17px}
+#method .stepcard h3{font-size:16px}
+#method .stepcard p{font-size:12px;line-height:1.7}
+#method .stepcard ul{font-size:11px}
+#method .stepcards{gap:10px}
+#method .summary-box{margin-top:22px}
+@media(max-width:1080px){
+  #method .method-stage{grid-template-columns:minmax(0,1fr)}
+  #method .visual-board{position:static;top:auto}
+  #method .stepcards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #method .stepcard{min-width:0}
+  #method .stepcard ul{display:none}
+}
+@media(max-width:680px){
+  #method .visual-board{padding:15px;border-radius:18px}
+  #method .stage-viewport{height:525px}
+  #method .stage{padding:16px}
+  #method .stage-title{font-size:19px}
+  #method .stage-sub{font-size:12px;line-height:1.65}
+  #method .stage-art{flex:0 0 auto;min-height:0;max-height:none;height:calc(255px * var(--method-art-scale,1));overflow:hidden}
+  #method .stage-note{font-size:11px;padding:11px}
+  #method .stepcards{grid-template-columns:1fr}
+  #method .stepcard ul{display:block}
+  #method .controls{flex-wrap:wrap}
+  #method .summary-box{display:none}
+}
+@media(max-width:480px){
+  #method .stage-viewport{height:440px}
+  #method .stage{padding:14px}
+  #method .stage-art{margin-top:6px}
+  #method .stage-note{font-size:10.5px;line-height:1.5}
+}
+
+
+/* Method A only — preserves the architecture hero SVG and its animation. */
+#method .vision-method-art{flex:1 1 auto;max-height:none;min-height:278px;overflow:visible;display:flex;flex-direction:column;justify-content:center;gap:12px}
+#method .vision-flow{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,.95fr) minmax(0,1.15fr);gap:20px;align-items:stretch;width:100%;min-height:220px}
+#method .flow-panel{position:relative;min-width:0;border:1px solid #d5e4da;border-radius:15px;background:rgba(255,255,255,.88);padding:13px 11px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:space-between;gap:6px}
+#method .flow-panel:not(:last-child):after{content:"";position:absolute;left:calc(100% + 1px);top:46%;width:19px;height:2px;background:#75ac9c;z-index:1}
+#method .flow-panel:not(:last-child):before{content:"";position:absolute;left:calc(100% + 14px);top:calc(46% - 4px);border:5px solid transparent;border-left-color:#75ac9c;z-index:2}
+#method .flow-heading{align-self:stretch;text-align:left;color:#147465;font:700 9px 'DM Mono',monospace;letter-spacing:.035em;white-space:nowrap}
+#method .flow-heading span{color:#738780;margin-left:4px}
+#method .history-preview{height:104px;width:120px;position:relative;margin:auto 0}
+#method .mini-history{position:absolute;width:70px;height:95px;border:1px solid #c8dcd2;border-radius:10px;background:#fff;box-shadow:0 8px 15px rgba(27,64,52,.09);padding:9px}
+#method .mini-history-back{left:12px;top:7px;transform:rotate(-12deg)}
+#method .mini-history-front{left:38px;top:2px;transform:rotate(6deg)}
+#method .mini-history span{display:block;height:15px;background:#d9eee6;border-radius:4px;margin-bottom:8px}
+#method .mini-history b{display:block;height:30px;border-radius:5px;background:#f0dec6;margin-bottom:7px}
+#method .mini-history i{display:block;width:90%;height:4px;margin:6px 0;background:#d6e0d9;border-radius:2px}
+#method .mini-history i:last-child{width:65%}
+#method .flow-title{font:800 11px Manrope,sans-serif;color:#24493d;line-height:1.3}
+#method .flow-detail{font:10px/1.35 'DM Sans',sans-serif;color:#81928b}
+#method .model-visual{flex:1;min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%}
+#method .model-chip{width:100%;max-width:130px;border:1px solid #c7d9ce;border-radius:9px;background:#eff6f1;color:#52736a;font:700 11px 'DM Sans',sans-serif;padding:8px 4px}
+#method .model-chip.model-lora{border:1.5px solid #168474;background:#dcf2e9;color:#146558;font-size:13px;box-shadow:0 4px 12px rgba(22,132,116,.09)}
+#method .model-lora small{display:block;font:700 8px 'DM Mono',monospace;letter-spacing:.06em;margin-top:2px}
+#method .model-connection{height:11px;width:2px;background:#7aafa1;position:relative}
+#method .model-connection:after{content:"";position:absolute;bottom:-1px;left:-3px;border:4px solid transparent;border-top-color:#7aafa1;transform:translateY(5px)}
+#method .representation-list{width:100%;display:grid;gap:6px;flex:1;align-content:center}
+#method .representation-row{display:grid;grid-template-columns:15px minmax(45px,.75fr) minmax(0,1.5fr);gap:5px;align-items:center;text-align:left;padding:5px 7px;border:1px solid #d6e3db;border-radius:7px;color:#3b6057;font:700 10px 'DM Mono',monospace;min-height:29px}
+#method .representation-row small{font:9px/1.25 'DM Sans',sans-serif;color:#647870;font-weight:500}
+#method .rep-icon{width:11px;height:11px;border-radius:3px;background:#83b9a9}
+#method .rep-full{background:#edf7f1}.vision-method-art .rep-full .rep-icon{background:#70b19c}
+#method .rep-compact{background:#edf5f9}.vision-method-art .rep-compact .rep-icon{background:#76aabb}
+#method .rep-text{background:#fff6e9}.vision-method-art .rep-text .rep-icon{background:#d0ae7a}
+#method .rep-ph{background:#f1f4f2}.vision-method-art .rep-ph .rep-icon{background:#aebcb4}
+#method .vision-flow-footer{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;text-align:center;color:#52756a;font:10px/1.5 'DM Sans',sans-serif;padding:7px 8px;border-radius:9px;background:#eaf4ef}
+#method .vision-flow-footer strong{font-weight:700;color:#205c4f}
+#method .current-mark{width:8px;height:8px;border-radius:50%;background:#168474;display:inline-block}
+#method .footer-divider{margin:0 3px;color:#a0b7ac}
+@media(max-width:680px){
+  #method .vision-method-art{height:auto;min-height:300px;flex:1 1 auto;overflow:visible;margin:0}
+  #method .vision-flow{gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:0}
+  #method .vision-history{display:none}
+  #method .flow-panel:not(:last-child):after{width:10px}
+  #method .flow-panel:not(:last-child):before{left:calc(100% + 5px)}
+  #method .representation-row{grid-template-columns:11px 1fr;gap:5px;font-size:9px}
+  #method .representation-row small{grid-column:2;font-size:8px}
+  #method .vision-flow-footer{font-size:9px}
+  #method .stage-viewport{height:525px}
+}
+@media(max-width:480px){#method .stage-viewport{height:470px}#method .vision-method-art{min-height:255px}#method .flow-heading{font-size:8px}#method .flow-heading span{margin-left:2px}#method .flow-panel{padding:10px 7px}}
+
+</style>
+</head>
+<body>
+<header class="topbar" id="top">
+  <div class="wrap nav">
+    <div class="brand"><span class="brand-icon">E</span> EffiMem</div>
+    <nav class="navlinks">
+      <a href="#motivation">Motivation</a>
+      <a href="#method">Method</a>
+      <a href="#details">Details</a>
+      <a href="#experiments">Experiments</a>
+      <a href="#resources" class="navcta">Resources</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero effi-hero">
+  <div class="wrap intro-centered">
+    <div class="eyebrow"><span></span>Multimodal Agent Memory · Research Project Page</div>
+    <h1><em>EffiMem</em>: Efficient Multimodal Agent Memory through Joint Fidelity and Cache Optimization</h1>
+    <p class="subtitle">Long-horizon agents need to remember visual evidence. EffiMem jointly optimizes <strong>what to preserve</strong>, <strong>at what fidelity</strong>, and <strong>how to update the KV cache efficiently</strong>.</p>
+    <div class="authors" style="line-height:1.9">
+      <strong>Hongjun Liu</strong><sup>1</sup> &nbsp;·&nbsp;
+      <strong>Shuyu Chen</strong><sup>2</sup> &nbsp;·&nbsp;
+      <strong>Kaiser Sun</strong><sup>3</sup> &nbsp;·&nbsp;
+      <strong>Ruohao Li</strong><sup>4</sup> &nbsp;·&nbsp;
+      <strong>Chen Zhao</strong><sup>1</sup><br>
+      <sup>1</sup> New York University &nbsp;·&nbsp;
+      <sup>2</sup> University of Illinois at Urbana-Champaign<br>
+      <sup>3</sup> Johns Hopkins University &nbsp;·&nbsp;
+      <sup>4</sup> HKUST (Guangzhou)
+    </div>
+    <div class="hero-actions">
+      <a class="btn primary" href="paper/effimem.pdf">↗ Paper</a>
+      <a class="btn" href="https://github.com/HolaYan/EffiMem_Code">⌘ Code</a>
+      <a class="btn" href="#method">Explore the method ↓</a>
+    </div>
+  </div>
+  <div class="wrap arch-container">
+    <div class="architecture-frame" id="architecture-demo" data-phase="0">
+      <div class="arch-head">
+        <div class="arch-kicker"><strong>EFFIMEM /</strong><span class="slash">01</span><span>ARCHITECTURE WALKTHROUGH</span></div>
+        <div class="arch-live"><span class="arch-led" aria-hidden="true"></span>LIVE INTERACTIVE DIAGRAM</div>
+      </div>
+      <div class="arch-graphic">
+        <svg class="arch-svg" viewBox="0 0 1200 575" role="img" aria-label="Animated EffiMem architecture: observation history, adaptive visual representations, joint fidelity and rewrite planning, cache-aware KV execution, and fixed-reader action output." xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="arch-grid" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M 35 0 L 0 0 0 35" fill="none" stroke="#cfdcd3" stroke-width=".55" opacity=".5"/></pattern>
+<filter id="archGreenGlow" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="3.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="arch-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#91b5a8"/></marker>
+<linearGradient id="arch-tile-glow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e8f3ed"/><stop offset="1" stop-color="#f7faf7"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="1200" height="575" fill="url(#arch-grid)" opacity=".7"/>
+<text x="40" y="39" font-size="12" fill="#536c60" class="mono">ONE STEP IN A LONG-HORIZON MULTIMODAL AGENT</text>
+<text x="1160" y="39" font-size="11" text-anchor="end" fill="#8c9d95" class="mono">FIG. 01  /  CONCEPTUAL OVERVIEW</text>
+<g class="arch-edges">
+<path id="link-h-f" class="arch-link" d="M270 173 L314 173"/>
+<path id="link-f-p" class="arch-link" d="M532 173 L576 173"/>
+<path id="link-p-e" class="arch-link" d="M846 173 L893 173"/>
+<path class="arch-link" d="M1017 274 L1017 331 L1071 331 L1071 353"/>
+</g>
+
+<g class="arch-node active" data-arch-node="history"><rect class="node-rect" x="40" y="88" width="230" height="186" rx="15"/><text class="node-index" x="58" y="118">01 / INPUT</text><text class="node-label" x="58" y="147">Visual History</text><text class="node-meta" x="58" y="166">Original interaction order</text>
+<g class="mini-screen"><rect class="source-frame" x="60" y="197" width="42" height="52" rx="5"/>
+ <rect x="65" y="202" width="32" height="9" rx="2" fill="#b4d0d9" opacity=".7"/>
+ <rect x="65" y="216" width="32" height="4" rx="2" fill="#c7d5cf"/>
+ <rect x="65" y="224" width="23" height="4" rx="2" fill="#d1ddd7"/>
+ <rect x="65" y="233" width="22" height="10" rx="2" fill="#e4ece8"/></g>
+<g class="mini-screen"><rect class="source-frame" x="109" y="197" width="42" height="52" rx="5"/>
+ <rect x="114" y="202" width="32" height="9" rx="2" fill="#a6d7c9" opacity=".7"/>
+ <rect x="114" y="216" width="32" height="4" rx="2" fill="#c7d5cf"/>
+ <rect x="114" y="224" width="25" height="4" rx="2" fill="#d1ddd7"/>
+ <rect x="114" y="233" width="22" height="10" rx="2" fill="#e4ece8"/></g>
+<g class="mini-screen"><rect class="source-frame" x="158" y="197" width="42" height="52" rx="5"/>
+ <rect x="163" y="202" width="32" height="9" rx="2" fill="#b9bdd9" opacity=".7"/>
+ <rect x="163" y="216" width="32" height="4" rx="2" fill="#c7d5cf"/>
+ <rect x="163" y="224" width="27" height="4" rx="2" fill="#d1ddd7"/>
+ <rect x="163" y="233" width="22" height="10" rx="2" fill="#e4ece8"/></g>
+<g class="mini-screen"><rect class="source-frame" x="207" y="197" width="42" height="52" rx="5"/>
+ <rect x="212" y="202" width="32" height="9" rx="2" fill="#d8bda3" opacity=".7"/>
+ <rect x="212" y="216" width="32" height="4" rx="2" fill="#c7d5cf"/>
+ <rect x="212" y="224" width="29" height="4" rx="2" fill="#d1ddd7"/>
+ <rect x="212" y="233" width="22" height="10" rx="2" fill="#e4ece8"/></g>
+</g>
+<g class="arch-node " data-arch-node="fidelity"><rect class="node-rect" x="314" y="88" width="218" height="186" rx="15"/><text class="node-index" x="332" y="118">02 / OFFLINE</text><text class="node-label" x="332" y="147">Adaptive Fidelity</text><text class="node-meta" x="332" y="166">Compression-conditioned LoRA</text>
+<rect x="331" y="200" width="88" height="26" rx="6" fill="#547f9e" fill-opacity=".13" stroke="#547f9e" stroke-opacity=".8"/><text x="375" y="217" font-size="11" class="mono" text-anchor="middle" fill="#547f9e">Full + T</text>
+<rect x="427" y="200" width="88" height="26" rx="6" fill="#238d81" fill-opacity=".13" stroke="#238d81" stroke-opacity=".8"/><text x="471" y="217" font-size="11" class="mono" text-anchor="middle" fill="#238d81">VISₖ + T</text>
+<rect x="331" y="234" width="88" height="26" rx="6" fill="#a37b45" fill-opacity=".13" stroke="#a37b45" stroke-opacity=".8"/><text x="375" y="251" font-size="11" class="mono" text-anchor="middle" fill="#a37b45">Text</text>
+<rect x="427" y="234" width="88" height="26" rx="6" fill="#70867b" fill-opacity=".13" stroke="#70867b" stroke-opacity=".8"/><text x="471" y="251" font-size="11" class="mono" text-anchor="middle" fill="#70867b">PH</text>
+</g>
+<g class="arch-node " data-arch-node="planner"><rect class="node-rect" x="576" y="88" width="270" height="186" rx="15"/><text class="node-index" x="594" y="118">03 / ONLINE</text><text class="node-label" x="594" y="147">Joint Planner</text><text class="node-meta" x="594" y="166">Fidelity + rewrite boundary</text>
+<rect x="593" y="198" width="234" height="55" rx="10" fill="#f4f9f5" stroke="#d5e4db"/>
+<text class="mono" x="710" y="220" text-anchor="middle" font-size="12" fill="#2f564a">min D(P) + λ Ĉᴷⱽ(P)</text>
+<text class="mono" x="710" y="240" text-anchor="middle" font-size="10" fill="#71887c">history budget · input limit</text></g>
+<g class="arch-node " data-arch-node="executor"><rect class="node-rect" x="893" y="88" width="267" height="186" rx="15"/><text class="node-index" x="911" y="118">04 / ONLINE</text><text class="node-label" x="911" y="147">Cache-Aware Rewrite</text><text class="node-meta" x="911" y="166">Preserve prefix · rebuild once</text>
+<rect x="913" y="198" width="225" height="18" rx="5" fill="#e4ede6"/>
+<rect x="915" y="200" width="92" height="14" rx="3" fill="#4ca895"/>
+<rect x="1011" y="200" width="125" height="14" rx="3" fill="#cea56c"/>
+<text x="915" y="239" font-size="11" fill="#237e6d" class="mono">REUSE PREFIX</text>
+<text x="1051" y="239" font-size="11" fill="#a77b43" class="mono">REBUILD SUFFIX</text></g>
+<text x="40" y="322" font-size="12" fill="#698178" class="mono">RENDERED MEMORY IN ORIGINAL SLOTS</text>
+<text x="897" y="322" text-anchor="end" font-size="11" fill="#85958e" class="mono">ACTION + FEEDBACK RETAINED</text>
+<g class="arch-strip" role="group" aria-label="Per-slot historical memory representations. Original ordering preserved.">
+
+<g class="tile t-full" data-arch-tile="0" transform="translate(40 355)">
+ <rect class="tile-body" x="0" y="0" width="90" height="98" rx="10"/>
+ <rect class="tile-top" x="8" y="9" width="74" height="18" rx="5"/>
+ <rect x="10" y="34" width="66" height="4" rx="2" fill="#aac6b9" opacity=".6"/>
+ <rect x="10" y="42" width="45" height="4" rx="2" fill="#aac6b9" opacity=".35"/>
+ <text class="tile-level" x="45" y="67" text-anchor="middle">Full + T</text>
+ <text class="tile-num" x="45" y="85" text-anchor="middle">SLOT 1</text>
+ </g>
+<g class="tile t-full" data-arch-tile="1" transform="translate(143 355)">
+ <rect class="tile-body" x="0" y="0" width="90" height="98" rx="10"/>
+ <rect class="tile-top" x="8" y="9" width="74" height="18" rx="5"/>
+ <rect x="10" y="34" width="66" height="4" rx="2" fill="#aac6b9" opacity=".6"/>
+ <rect x="10" y="42" width="45" height="4" rx="2" fill="#aac6b9" opacity=".35"/>
+ <text class="tile-level" x="45" y="67" text-anchor="middle">Full + T</text>
+ <text class="tile-num" x="45" y="85" text-anchor="middle">SLOT 2</text>
+ </g>
+<g class="tile t-full" data-arch-tile="2" transform="translate(246 355)">
+ <rect class="tile-body" x="0" y="0" width="90" height="98" rx="10"/>
+ <rect class="tile-top" x="8" y="9" width="74" height="18" rx="5"/>
+ <rect x="10" y="34" width="66" height="4" rx="2" fill="#aac6b9" opacity=".6"/>
+ <rect x="10" y="42" width="45" height="4" rx="2" fill="#aac6b9" opacity=".35"/>
+ <text class="tile-level" x="45" y="67" text-anchor="middle">Full + T</text>
+ <text class="tile-num" x="45" y="85" text-anchor="middle">SLOT 3</text>
+ </g>
+<g class="tile t-full" data-arch-tile="3" transform="translate(349 355)">
+ <rect class="tile-body" x="0" y="0" width="90" height="98" rx="10"/>
+ <rect class="tile-top" x="8" y="9" width="74" height="18" rx="5"/>
+ <rect x="10" y="34" width="66" height="4" rx="2" fill="#aac6b9" opacity=".6"/>
+ <rect x="10" y="42" width="45" height="4" rx="2" fill="#aac6b9" opacity=".35"/>
+ <text class="tile-level" x="45" y="67" text-anchor="middle">Full + T</text>
+ <text class="tile-num" x="45" y="85" text-anchor="middle">SLOT 4</text>
+ </g>
+<g class="tile t-full" data-arch-tile="4" transform="translate(452 355)">
+ <rect class="tile-body" x="0" y="0" width="90" height="98" rx="10"/>
+ <rect class="tile-top" x="8" y="9" width="74" height="18" rx="5"/>
+ <rect x="10" y="34" width="66" height="4" rx="2" fill="#aac6b9" opacity=".6"/>
+ <rect x="10" y="42" width="45" height="4" rx="2" fill="#aac6b9" opacity=".35"/>
+ <text class="tile-level" x="45" y="67" text-anchor="middle">Full + T</text>
+ <text class="tile-num" x="45" y="85" text-anchor="middle">SLOT 5</text>
+ </g>
+<g class="tile t-full" data-arch-tile="5" transform="translate(555 355)">
+ <rect class="tile-body" x="0" y="0" width="90" height="98" rx="10"/>
+ <rect class="tile-top" x="8" y="9" width="74" height="18" rx="5"/>
+ <rect x="10" y="34" width="66" height="4" rx="2" fill="#aac6b9" opacity=".6"/>
+ <rect x="10" y="42" width="45" height="4" rx="2" fill="#aac6b9" opacity=".35"/>
+ <text class="tile-level" x="45" y="67" text-anchor="middle">Full + T</text>
+ <text class="tile-num" x="45" y="85" text-anchor="middle">SLOT 6</text>
+ </g>
+<g class="tile t-full" data-arch-tile="6" transform="translate(658 355)">
+ <rect class="tile-body" x="0" y="0" width="90" height="98" rx="10"/>
+ <rect class="tile-top" x="8" y="9" width="74" height="18" rx="5"/>
+ <rect x="10" y="34" width="66" height="4" rx="2" fill="#aac6b9" opacity=".6"/>
+ <rect x="10" y="42" width="45" height="4" rx="2" fill="#aac6b9" opacity=".35"/>
+ <text class="tile-level" x="45" y="67" text-anchor="middle">Full + T</text>
+ <text class="tile-num" x="45" y="85" text-anchor="middle">SLOT 7</text>
+ </g>
+<g class="tile t-full current" data-arch-tile="7" transform="translate(761 355)">
+ <rect class="tile-body" x="0" y="0" width="90" height="98" rx="10"/>
+ <rect class="tile-top" x="8" y="9" width="74" height="18" rx="5"/>
+ <rect x="10" y="34" width="66" height="4" rx="2" fill="#aac6b9" opacity=".6"/>
+ <rect x="10" y="42" width="45" height="4" rx="2" fill="#aac6b9" opacity=".35"/>
+ <text class="tile-level" x="45" y="67" text-anchor="middle">FULL</text>
+ <text class="tile-num" x="45" y="85" text-anchor="middle">CURRENT</text>
+ </g>
+</g>
+<g class="arch-boundary"><line class="boundary-main" x1="342" y1="336" x2="342" y2="474"/><rect x="304" y="336" width="76" height="20" rx="6" fill="#fff6e9" stroke="#ce9b5f"/><text x="342" y="350" font-size="11" text-anchor="middle" fill="#926b3b" class="mono">b = 4</text></g>
+<g class="arch-cache-groups">
+ <path d="M41 466 V474 H334 V466" fill="none" stroke="#4ca894" stroke-width="2"/>
+ <text x="187" y="494" font-size="11" text-anchor="middle" fill="#307f6e" class="mono">PREFIX KV REUSED</text>
+ <path d="M350 466 V474 H850 V466" fill="none" stroke="#c5a173" stroke-width="2"/>
+ <text x="600" y="494" font-size="11" text-anchor="middle" fill="#987340" class="mono">ONE SHARED SUFFIX REBUILD</text>
+</g>
+<g class="boundary-caption"><text x="342" y="519" text-anchor="middle" font-size="10" fill="#987444" class="mono">EARLIEST REWRITE BOUNDARY</text></g>
+<path class="arch-link" d="M864 408 L917 408"/>
+<rect x="917" y="354" width="245" height="104" rx="14" fill="#eef7f1" stroke="#b1d6c3" stroke-width="1.8"/>
+<text x="940" y="380" font-size="11" fill="#377e6b" class="mono">FIXED VLM READER</text>
+<text x="940" y="405" font-size="19" font-weight="700" fill="#1d4f43">Next action →</text>
+<text x="940" y="429" font-size="12" fill="#6d877a">Current frame stays full</text>
+<g class="result-badge"><rect x="936" y="476" width="226" height="39" rx="10" fill="#ecf6f1" stroke="#bbdccc"/><text x="1049" y="500" font-size="12" class="mono" text-anchor="middle" fill="#277c69">LESS SERVING COST  ↓</text></g>
+<path d="M1050 518 V547 H120 V535" fill="none" stroke="#9fbead" stroke-width="1.4" stroke-dasharray="6 7" opacity=".6"/>
+<text x="40" y="559" font-size="10" fill="#65897b" class="mono">DECISION-RELEVANT EVIDENCE  +  CACHE-EFFICIENT EXECUTION</text>
+
+<circle class="tiny-signal" r="3"><animateMotion dur="2.0s" repeatCount="indefinite" path="M270 173 L314 173"/></circle>
+<circle class="tiny-signal" r="3"><animateMotion dur="2.6s" repeatCount="indefinite" path="M532 173 L576 173"/></circle>
+<circle class="tiny-signal" r="3"><animateMotion dur="2.2s" repeatCount="indefinite" path="M846 173 L893 173"/></circle>
+<circle class="tiny-signal" r="3"><animateMotion dur="3.1s" repeatCount="indefinite" path="M864 408 L917 408"/></circle>
+</svg>
+      </div>
+      <div class="arch-steps" role="group" aria-label="Architecture animation steps">
+        <button type="button" class="arch-step active" data-arch-step="0" aria-pressed="true"><span>01 / CHALLENGE</span><strong>Growing history</strong></button>
+        <button type="button" class="arch-step" data-arch-step="1" aria-pressed="false"><span>02 / FIDELITY</span><strong>Adaptive representations</strong></button>
+        <button type="button" class="arch-step" data-arch-step="2" aria-pressed="false"><span>03 / PLANNING</span><strong>Loss × serving cost</strong></button>
+        <button type="button" class="arch-step" data-arch-step="3" aria-pressed="false"><span>04 / EXECUTION</span><strong>Reuse KV, rebuild once</strong></button>
+      </div>
+      <div class="arch-footer">
+        <div class="arch-caption" aria-live="polite">
+          <strong id="arch-caption-title">01 — The cost of full visual history</strong>
+          <p id="arch-caption-body">Every earlier GUI screen or document page can provide evidence, but retaining all past visual inputs increases context and KV-cache costs.</p>
+        </div>
+        <div class="arch-transport">
+          <button type="button" class="arch-button" id="arch-restart" aria-label="Restart architecture animation">↺ Restart</button>
+          <button type="button" class="arch-button primary" id="arch-toggle" aria-label="Pause architecture animation">Ⅱ Pause</button>
+        </div>
+      </div>
+    </div>
+    <p class="arch-note">Interactive conceptual illustration of the system described in the paper. Per-slot assignments and visual transitions are examples, not measured trajectories.</p>
+  </div>
+</section>
+
+  <section id="motivation">
+    <div class="wrap section-grid">
+      <aside class="section-side">
+        <div class="num">01 — MOTIVATION</div>
+        <h2>Long-horizon agents need memory, but memory is expensive.</h2>
+        <p>Keeping rich visual history improves downstream decisions, yet it grows context length, resident KV state, and recomputation cost.</p>
+      </aside>
+      <div class="bodycopy reveal">
+        <p>Multimodal agents often revisit evidence from earlier GUI screens or previous document pages. Simply keeping the <strong>full history</strong> can be effective, but it makes every step more expensive. Replacing history with <strong>text-only summaries</strong> is cheaper, but often destroys critical spatial or visual details.</p>
+        <p>Historical observations vary in their contribution to later decisions. Replacing an observation can also invalidate cached suffixes and cause recomputation. EffiMem accounts for both the decision impact of a representation change and the serving cost of applying it.</p>
+        <div class="quote">Memory edits have two coupled costs: losing decision-relevant evidence and rebuilding cached context after a change.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="wrap section-grid">
+      <aside class="section-side">
+        <div class="num">02 — METHOD</div>
+        <h2>Three components of EffiMem.</h2>
+        <p>EffiMem manages the fidelity of past observations, jointly plans history edits with cache-aware costs, and executes updates while reusing cached prefixes.</p>
+      </aside>
+      <div class="bodycopy reveal">
+        <div class="method-stage">
+          <div class="visual-board">
+            <div class="board-head">
+              <strong>How EffiMem works</strong>
+              <span id="stage-label">STEP A / 3</span>
+            </div>
+            <div class="stage-progress">
+              <button class="stage-dot active" data-stage="0">A</button>
+              <button class="stage-dot" data-stage="1">B</button>
+              <button class="stage-dot" data-stage="2">C</button>
+            </div>
+            <div class="stage-viewport">
+              <div class="stage active" data-stage-panel="0">
+                <h3 class="stage-title">Adaptive memory representations</h3>
+                <p class="stage-sub">Each past observation keeps its original history slot and source identity. The memory controller can retain different amounts of visual evidence while preserving the current observation at full fidelity.</p>
+                <div class="stage-art vision-method-art" aria-label="Historical observations are stored in their original slots using full visual, compact visual, text-only, or provenance placeholder representations">
+                  <div class="vision-flow">
+                    <div class="vision-history flow-panel">
+                      <div class="flow-heading">01 <span>PAST OBSERVATIONS</span></div>
+                      <div class="history-preview" aria-hidden="true">
+                        <div class="mini-history mini-history-back"><span></span><i></i><i></i></div>
+                        <div class="mini-history mini-history-front"><span></span><b></b><i></i><i></i></div>
+                      </div>
+                      <div class="flow-title">Original history slots</div>
+                      <div class="flow-detail">Screens / document pages</div>
+                    </div>
+                    <div class="vision-adapter flow-panel">
+                      <div class="flow-heading">02 <span>MEMORY POLICY</span></div>
+                      <div class="model-visual" aria-hidden="true">
+                        <span class="model-chip">Available evidence</span>
+                        <span class="model-connection"></span>
+                        <span class="model-chip model-lora">Select fidelity</span>
+                      </div>
+                      <div class="flow-title">Per-slot representation</div>
+                      <div class="flow-detail">Shared history budget</div>
+                    </div>
+                    <div class="vision-outputs flow-panel">
+                      <div class="flow-heading">03 <span>HISTORY OPTIONS</span></div>
+                      <div class="representation-list">
+                        <div class="representation-row rep-full"><span class="rep-icon"></span><span>Full + T</span><small>Full visual + source text</small></div>
+                        <div class="representation-row rep-compact"><span class="rep-icon"></span><span>VIS<sub>k</sub> + T</span><small>Compact vision + same text</small></div>
+                        <div class="representation-row rep-text"><span class="rep-icon"></span><span>Text</span><small>Source-derived text</small></div>
+                        <div class="representation-row rep-ph"><span class="rep-icon"></span><span>PH</span><small>Source placeholder</small></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="vision-flow-footer"><span class="current-mark" aria-hidden="true"></span><strong>Current observation</strong> remains full fidelity <span class="footer-divider">·</span> Actions and feedback stay in the original order</div>
+                </div>
+                <div class="stage-note"><strong>Representation policy.</strong> Visual detail varies by historical slot, subject to source availability and memory constraints. The current observation, surrounding actions, and feedback remain intact. The next stage explains how EffiMem selects a complete memory plan.</div>
+              </div>
+
+              <div class="stage" data-stage-panel="1">
+                <h3 class="stage-title">Joint fidelity and rewrite planning</h3>
+                <p class="stage-sub">For each decision step, EffiMem predicts the cost of replacing history and jointly chooses slot fidelities together with the earliest rewrite boundary.</p>
+                <div class="stage-art" aria-label="Illustrative method diagram"><div class="stage-art-inner">
+                <div class="slot-board">
+                  <div class="slot full"><label>Slot 1</label><b>Full + T</b></div>
+                  <div class="slot compact"><label>Slot 2</label><b>VISₖ + T</b></div>
+                  <div class="slot ph"><label>Slot 3</label><b>PH</b></div>
+                  <div class="slot text"><label>Slot 4</label><b>Text</b></div>
+                  <div class="slot compact"><label>Slot 5</label><b>VISₖ + T</b></div>
+                  <div class="slot full"><label>Slot 6</label><b>Full + T</b></div>
+                  <div class="slot full"><label>Current</label><b>Full</b></div>
+                </div>
+                <div class="boundary"></div>
+                <div class="plan-card">
+                  <strong>Planner objective</strong>
+                  <div>Choose <em>r<sub>i</sub></em> for each historical slot and the earliest edit <em>b</em>.</div>
+                  <div class="eq">min<sub>P</sub> [ D<sub>t</sub>(P) + λ Ĉ<sub>t</sub><sup>KV</sup>(P) ]</div>
+                </div>
+                <div class="gauge-wrap">
+                  <div class="gauge"><div class="gauge-head"><span>Predicted decision loss</span><span>↓</span></div><div class="gtrack"><div class="gfill"></div></div></div>
+                  <div class="gauge"><div class="gauge-head"><span>Serving cost estimate</span><span>↓</span></div><div class="gtrack"><div class="gfill alt"></div></div></div>
+                </div>
+
+                </div></div>
+                <div class="stage-note"><strong>Interpretation.</strong> This is where EffiMem differs from simple compression: it does not choose only a budget, it chooses a <em>plan</em> that balances evidence quality and cache-aware serving cost.</div>
+              </div>
+
+              <div class="stage" data-stage-panel="2">
+                <h3 class="stage-title">Cache-aware in-place execution</h3>
+                <p class="stage-sub">The selected replacements are applied together in their original history slots. The executor reuses the unchanged cached prefix and reconstructs the affected suffix once.</p>
+                <div class="stage-art" aria-label="Illustrative method diagram"><div class="stage-art-inner">
+                <div class="prefix-tag">Reusable prefix</div>
+                <div class="suffix-tag">Rebuilt suffix</div>
+                <div class="cache-board">
+                  <div class="cache-legend">
+                    <span><i style="background:#e8f5ef"></i>reused prefix KV</span>
+                    <span><i style="background:#fff1da"></i>rebuilt suffix KV</span>
+                    <span><i style="background:#136f63"></i>current observation</span>
+                  </div>
+                  <div class="kv-row">
+                    <div class="kv reuse" data-label="1"></div>
+                    <div class="kv reuse" data-label="2"></div>
+                    <div class="kv reuse" data-label="3"></div>
+                    <div class="kv reuse" data-label="4"></div>
+                    <div class="kv rebuild" data-label="5"></div>
+                    <div class="kv rebuild" data-label="6"></div>
+                    <div class="kv rebuild" data-label="7"></div>
+                    <div class="kv rebuild" data-label="8"></div>
+                    <div class="kv rebuild" data-label="9"></div>
+                    <div class="kv current" data-label="Current"></div>
+                  </div>
+                </div>
+                <div class="cache-arrow"></div>
+
+                </div></div>
+                <div class="stage-note"><strong>Interpretation.</strong> Preserving the prefix matters because cached decoding cost depends on <em>where</em> the context changed, not just <em>how much</em> was changed.</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="stepcards">
+              <article class="stepcard active" data-stage-target="0">
+                <div class="k">A</div>
+                <h3>Represent history at different fidelities</h3>
+                <p>Keep each observation in its original slot, with full visuals, compact features, source text, or a provenance placeholder.</p>
+                <ul>
+                  <li>Source identity and interaction order persist.</li>
+                  <li>One shared history budget.</li>
+                  <li>Current observation stays full fidelity.</li>
+                </ul>
+              </article>
+              <article class="stepcard" data-stage-target="1">
+                <div class="k">B</div>
+                <h3>Jointly pick slot fidelities and rewrite boundary</h3>
+                <p>Jointly choose each slot’s fidelity and the earliest rewrite position, balancing predicted decision loss with the cost of updating cached context.</p>
+                <ul>
+                  <li>Loss-guided evidence allocation.</li>
+                  <li>Budget-aware representation choices.</li>
+                  <li>Earliest edit position is part of the decision.</li>
+                </ul>
+              </article>
+              <article class="stepcard" data-stage-target="2">
+                <div class="k">C</div>
+                <h3>Rewrite in place and reuse cache</h3>
+                <p>Reuse the matching cached prefix and rebuild the changed suffix once, preserving history order, actions and feedback.</p>
+                <ul>
+                  <li>Preserves actions and feedback context.</li>
+                  <li>Reduces redundant recomputation.</li>
+                  <li>Ties memory quality to serving efficiency.</li>
+                </ul>
+              </article>
+            </div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <button class="ctrl-btn" id="prev-stage">← Prev</button>
+                <button class="ctrl-btn primary" id="next-stage">Next →</button>
+              </div>
+              <label class="auto-label"><input type="checkbox" id="autoplay" checked> Auto-play</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="details">
+    <div class="wrap section-grid">
+      <aside class="section-side">
+        <div class="num">03 — DETAILS</div>
+        <h2>How a history budget changes memory.</h2>
+        <p>Illustrative allocations demonstrate the trade-off between retained visual detail and memory size.</p>
+      </aside>
+      <div class="bodycopy reveal">
+        <p>A historical observation retains its original position and source identity, even if its visual content is reduced to text or a provenance placeholder. Adjust the illustrative budget to see different possible allocations. These example assignments are not the output of the learned controller.</p>
+        <div class="demo">
+          <div class="demo-head"><strong>Interactive memory budget</strong><span>ILLUSTRATIVE — NOT EXPERIMENTAL DATA</span></div>
+          <div class="demo-content">
+            <label for="budget">Historical memory budget <strong id="budget-label" style="float:right">Medium</strong></label>
+            <input id="budget" type="range" min="1" max="4" step="1" value="2" aria-label="Memory budget">
+            <div class="memory-rows" id="memory-rows"></div>
+            <div class="demo-foot"><span>Earlier observations →</span><span>Current frame: <strong>always full fidelity</strong></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experiments">
+    <div class="wrap section-grid">
+      <aside class="section-side">
+        <div class="num">04 — EXPERIMENTS</div>
+        <h2>Quality and serving efficiency.</h2>
+        <p>The paper reports quality, memory tokens, resident KV, uncached computation and end-to-end execution time.</p>
+      </aside>
+      <div class="bodycopy reveal">
+        <p>The cross-reader evaluation covers <strong>AndroTMem-Bench</strong>, <strong>MMLongBench-Doc</strong>, <strong>LongDocURL</strong> and <strong>XL-DocBench</strong>. Below, the Qwen3-VL-8B comparisons isolate <strong>EffiMem-FB</strong>, the fixed-batch controller evaluated with an <strong>unadapted reader</strong>, against full history. The GUI benchmark uses recorded-screen replay and first-FINISH completion.</p>
+        <div class="bench-tabs">
+          <button class="tab active" data-bench="gui">AndroTMem-Bench</button>
+          <button class="tab" data-bench="doc">MMLongBench-Doc</button>
+        </div>
+        <div class="benchmark">
+          <h3 id="bench-name">Long-horizon GUI tasks</h3>
+          <p>Relative end-to-end execution time for Qwen3-VL-8B, full history = 1.00× (lower is better)</p>
+          <div class="bar-row"><span>Full history</span><div class="bartrack"><div class="barfill" style="width:100%"></div></div><b>1.00×</b></div>
+          <div class="bar-row"><span>EffiMem-FB</span><div class="bartrack"><div id="effibar" class="barfill accent" style="width:13%"></div></div><b id="effivalue">0.13×</b></div>
+          <p id="bench-note" style="margin-top:20px">First-FINISH completion: 7.5% (full) vs. 9.0% (EffiMem-FB). Uncached computation: 0.14× full history.</p>
+        </div>
+        <h3 style="font:800 19px Manrope,sans-serif;letter-spacing:-.04em;margin:36px 0 14px">Learned joint planner vs. matched serial controller</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>AndroTMem-Bench</th><th>Matched serial controller</th><th>Joint planning</th></tr></thead>
+            <tbody>
+              <tr><td>Historical tokens / call</td><td>4,740</td><td><strong>2,387</strong></td></tr>
+              <tr><td>Uncached tokens / task</td><td>57.2K</td><td><strong>37.8K</strong></td></tr>
+              <tr><td>First-FINISH completion</td><td>8.5%</td><td><strong>8.5%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption" style="margin-top:13px">Separate experiment from EffiMem-FB: the learned joint planner reduces history tokens by 50.2% and uncached computation by 33.9% compared with this matched serial controller, at the same 8.5% first-FINISH completion. AndroTMem-Bench measures recorded-screen replay, not live closed-loop task success.</p>
+        <div class="endnote" style="margin-top:26px">
+          <h3>Additional analysis: compression-conditioned vision adaptation</h3>
+          <p>The paper separately studies a rank-16 vision LoRA for Qwen3-VL-8B, trained on mixed-fidelity histories while keeping the base vision weights, merger and language decoder frozen. Under matched compressed histories, adaptation lowers reference-action negative log-likelihood from <strong>0.437 to 0.277</strong>, but does <strong>not improve GUI completion</strong>. The main EffiMem-FB and matched joint-versus-serial efficiency results above use an <strong>unadapted reader</strong>; their gains should not be attributed to LoRA training.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resources">
+    <div class="wrap section-grid">
+      <aside class="section-side">
+        <div class="num">05 — RESOURCES</div>
+        <h2>Paper, code & citation.</h2>
+        <p>Manuscript and implementation resources.</p>
+      </aside>
+      <div class="bodycopy reveal">
+        <p><strong>EffiMem: Efficient Multimodal Agent Memory through Joint Fidelity and Cache Optimization.</strong> The work studies memory fidelity, loss-guided cache-aware planning, and in-place history updates for long-horizon multimodal agents.</p>
+        <div class="hero-actions" style="justify-content:flex-start;margin:22px 0">
+          <a class="btn" href="paper/effimem.pdf">↗ Paper</a>
+          <a class="btn" href="https://github.com/HolaYan/EffiMem_Code">⌘ Code</a>
+        </div>
+        <div class="endnote">
+          <h3>Citation</h3>
+          <pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.7">@misc{liu2026effimem,
+  title  = {EffiMem: Efficient Multimodal Agent Memory through Joint Fidelity and Cache Optimization},
+  author = {Liu, Hongjun and Chen, Shuyu and Sun, Kaiser and Li, Ruohao and Zhao, Chen},
+  year   = {2026}
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footrow">
+    <span><b>EffiMem</b> © 2026 · Efficient Multimodal Agent Memory</span>
+    <span><a href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
+
+<script>
+const rows=document.getElementById('memory-rows');
+const budget=document.getElementById('budget');
+const label=document.getElementById('budget-label');
+const levels={
+  1:['ph','text','ph','compact','ph','text'],
+  2:['text','compact','ph','full','text','compact'],
+  3:['compact','full','text','full','compact','full'],
+  4:['full','full','compact','full','full','full']
+};
+const pretty={full:'Full + T',compact:'VISₖ + T',text:'Text',ph:'PH',current:'Current'};
+function renderBudget(){
+  const v=+budget.value;
+  label.textContent=['','Low','Medium','High','Maximum'][v];
+  rows.innerHTML=[...levels[v],'current'].map((type,i)=>`<div class="mem-cell ${type}" title="Observation ${i+1}: ${pretty[type]}"><b>${type==='full'?'▧':type==='compact'?'▤':type==='text'?'≡':type==='ph'?'·':'◉'}</b><span>${pretty[type]}</span></div>`).join('');
+}
+budget.addEventListener('input',renderBudget);renderBudget();
+
+const benchmarks={
+  gui:{name:'Long-horizon GUI tasks',time:13,note:'First-FINISH completion: 7.5% (full) vs. 9.0% (EffiMem-FB). Uncached computation: 0.14× full history.'},
+  doc:{name:'Multi-page document understanding',time:39,note:'Task score: 39.0% (full) vs. 39.5% (EffiMem-FB). Resident server-pool KV peak: 0.73× full history.'}
+};
+document.querySelectorAll('[data-bench]').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('[data-bench]').forEach(b=>b.classList.toggle('active',b===btn));
+  const x=benchmarks[btn.dataset.bench];
+  document.getElementById('bench-name').textContent=x.name;
+  document.getElementById('effibar').style.width=x.time+'%';
+  document.getElementById('effivalue').textContent=(x.time/100).toFixed(2)+'×';
+  document.getElementById('bench-note').textContent=x.note;
+}));
+
+if('IntersectionObserver' in window){
+  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}
+
+const stageDots=[...document.querySelectorAll('.stage-dot')];
+const stageCards=[...document.querySelectorAll('.stepcard')];
+const stagePanels=[...document.querySelectorAll('.stage')];
+const stageLabel=document.getElementById('stage-label');
+const prevBtn=document.getElementById('prev-stage');
+const nextBtn=document.getElementById('next-stage');
+const autoplay=document.getElementById('autoplay');
+let activeStage=0;
+let timer=null;
+
+function setStage(idx){
+  activeStage=(idx+stagePanels.length)%stagePanels.length;
+  stageDots.forEach((el,i)=>el.classList.toggle('active',i===activeStage));
+  stageCards.forEach((el,i)=>el.classList.toggle('active',i===activeStage));
+  stagePanels.forEach((el,i)=>el.classList.toggle('active',i===activeStage));
+  stageLabel.textContent=`STEP ${String.fromCharCode(65+activeStage)} / ${stagePanels.length}`;
+}
+function startAuto(){
+  stopAuto();
+  if(!autoplay.checked) return;
+  timer=setInterval(()=>setStage(activeStage+1),3800);
+}
+function stopAuto(){ if(timer) clearInterval(timer); }
+
+stageDots.forEach((btn,i)=>btn.addEventListener('click',()=>{setStage(i);startAuto();}));
+stageCards.forEach((card,i)=>card.addEventListener('click',()=>{setStage(i);startAuto();}));
+prevBtn.addEventListener('click',()=>{setStage(activeStage-1);startAuto();});
+nextBtn.addEventListener('click',()=>{setStage(activeStage+1);startAuto();});
+autoplay.addEventListener('change',startAuto);
+
+function fitMethodIllustrations(){
+  document.querySelectorAll('#method .stage-art').forEach(art=>{
+    const width=art.clientWidth;
+    const scale=Math.min(1,width/630);
+    art.style.setProperty('--method-art-scale',String(scale));
+  });
+}
+if('ResizeObserver' in window){
+  const methodResizeObserver=new ResizeObserver(fitMethodIllustrations);
+  document.querySelectorAll('#method .stage-art').forEach(el=>methodResizeObserver.observe(el));
+}else{window.addEventListener('resize',fitMethodIllustrations)}
+fitMethodIllustrations();
+const methodSection=document.getElementById('method');
+if('IntersectionObserver' in window){
+  const stageObs=new IntersectionObserver(entries=>{
+    if(entries[0].isIntersecting) startAuto(); else stopAuto();
+  },{threshold:.25});
+  stageObs.observe(methodSection);
+}else startAuto();
+setStage(0); startAuto();
+
+const heroSteps=[...document.querySelectorAll('.pipeline-step')];
+let heroIndex=0;
+setInterval(()=>{
+  heroSteps.forEach((el,i)=>el.classList.toggle('active',i===heroIndex));
+  heroIndex=(heroIndex+1)%heroSteps.length;
+},2600);
+
+// Architecture hero: accessible, stepped animation; native HTML/SVG/CSS, no animation library.
+(() => {
+  const diagram=document.getElementById('architecture-demo');
+  if(!diagram) return;
+  const buttons=[...diagram.querySelectorAll('[data-arch-step]')];
+  const nodes=[...diagram.querySelectorAll('[data-arch-node]')];
+  const edges=[...diagram.querySelectorAll('.arch-link')];
+  const tiles=[...diagram.querySelectorAll('[data-arch-tile]')];
+  const title=document.getElementById('arch-caption-title');
+  const copy=document.getElementById('arch-caption-body');
+  const toggle=document.getElementById('arch-toggle');
+  const restart=document.getElementById('arch-restart');
+  const reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  const scenes=[
+    {node:'history',edge:0,title:'01 — The cost of full visual history',copy:'Every earlier GUI screen or document page can provide evidence, but retaining all past visual inputs increases context and KV-cache costs.',
+      tiles:['Full + T','Full + T','Full + T','Full + T','Full + T','Full + T','Full + T','FULL']},
+    {node:'fidelity',edge:1,title:'02 — Memory can retain different amounts of visual detail',copy:'An offline vision LoRA is trained for mixed history budgets. Each old observation can use Full + T, VISₖ + T, Text, or a provenance placeholder; the current observation stays full.',
+      tiles:['Full + T','VISₖ + T','Text','Full + T','VISₖ + T','PH','Text','FULL']},
+    {node:'planner',edge:2,title:'03 — Jointly plan fidelity and the earliest edit',copy:'The planner chooses each slot’s fidelity together with boundary b using predicted decision loss and complete-plan KV-aware serving cost, subject to budget and input limits.',
+      tiles:['Full + T','VISₖ + T','Text','VISₖ + T','PH','VISₖ + T','Text','FULL']},
+    {node:'executor',edge:3,title:'04 — Preserve the prefix, rebuild the suffix only once',copy:'Changes are applied within original history slots. The unchanged prefix remains cached; all modified history and the current observation share a single suffix reconstruction for the fixed reader.',
+      tiles:['Full + T','VISₖ + T','Text','VISₖ + T','PH','VISₖ + T','Text','FULL']}
+  ];
+  let phase=0, playing=!reducedMotion, timer=null, visible=true;
+  function classFor(label){return label==='PH'?'t-ph':label==='Text'?'t-text':label.startsWith('VIS')?'t-vis':'t-full';}
+  function render(i){
+    phase=(i+scenes.length)%scenes.length;
+    const scene=scenes[phase];
+    diagram.dataset.phase=String(phase);
+    buttons.forEach((button,j)=>{const selected=j===phase;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected));});
+    nodes.forEach(n=>n.classList.toggle('active',n.dataset.archNode===scene.node));
+    edges.forEach((edge,j)=>edge.classList.toggle('active',j===scene.edge));
+    tiles.forEach((tile,j)=>{const label=scene.tiles[j];tile.classList.remove('t-full','t-vis','t-text','t-ph');tile.classList.add(classFor(label));tile.querySelector('.tile-level').textContent=label;});
+    title.textContent=scene.title; copy.textContent=scene.copy;
+  }
+  function clear(){if(timer!==null){window.clearInterval(timer);timer=null;}}
+  function refresh(){clear();if(playing&&visible&&!document.hidden){timer=window.setInterval(()=>render(phase+1),5200);}}
+  function syncToggle(){toggle.textContent=playing?'Ⅱ Pause':'▶ Play';toggle.setAttribute('aria-label',playing?'Pause architecture animation':'Play architecture animation');}
+  buttons.forEach((b,i)=>b.addEventListener('click',()=>{playing=false;render(i);syncToggle();refresh();}));
+  toggle.addEventListener('click',()=>{playing=!playing;syncToggle();refresh();});
+  restart.addEventListener('click',()=>{render(0);playing=!reducedMotion;syncToggle();refresh();});
+  document.addEventListener('visibilitychange',refresh);
+  if('IntersectionObserver' in window){const obs=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh();},{threshold:.15});obs.observe(diagram);}
+  render(0);syncToggle();refresh();
+})();
+
+</script>
+</body>
+</html>

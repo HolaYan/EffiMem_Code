@@ -1,0 +1,23 @@
+# v12 integration (2026-11-08): the H / Fixed Batch row of checkpoint C on MMLB with the pooled levels (hist_pool), as
+# v9_mmlb_A_pool_kc for A and v9r2_atm_C_pool_b8k on AndroTMem; served weights and pooled features = atm2_C_merged.
+name: v12_mmlb_C_pool_kc
+serve: configs/serve/qwen3vl8b_dev1_v9r2atmC_embeds.yaml
+dataset: configs/datasets/mmlongbench_doc.yaml
+backend: openhands
+policy: hist_pool
+policy_cfg:
+  budget: 8000
+  select: value
+  rewrite: batched
+  low_water: 0.5
+  old: pdf_text
+  xml_max_chars: 2000
+  text_in_budget: true
+  keep_cropped: true
+  pool_levels: [2, 4]
+  vision_model: runs/vision/atm2_C_merged
+  features: hf
+  pool_device: cuda
+tool_mode: native
+dataset_overrides:
+  crop_guard: 5
