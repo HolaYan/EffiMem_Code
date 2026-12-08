@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: If you use EffiMem, please cite the paper below.
+type: software
+title: 'EffiMem: Efficient Multimodal Agent Memory through Joint Fidelity and Cache Optimization'
+authors:
+- family-names: Liu
+  given-names: Hongjun
+- family-names: Chen
+  given-names: Shuyu
+- family-names: Sun
+  given-names: Kaiser
+- family-names: Li
+  given-names: Ruohao
+- family-names: Zhao
+  given-names: Chen
+repository-code: https://github.com/HolaYan/EffiMem_Code
+url: https://holayan.github.io/EffiMem_Code/
+preferred-citation:
+  type: article
+  title: 'EffiMem: Efficient Multimodal Agent Memory through Joint Fidelity and Cache Optimization'
+  authors:
+  - family-names: Liu
+    given-names: Hongjun
+  - family-names: Chen
+    given-names: Shuyu
+  - family-names: Sun
+    given-names: Kaiser
+  - family-names: Li
+    given-names: Ruohao
+  - family-names: Zhao
+    given-names: Chen
+  journal: arXiv
+  year: 2026
+  doi: 10.48550/arXiv.2612.08451
+  url: https://arxiv.org/abs/2612.08451

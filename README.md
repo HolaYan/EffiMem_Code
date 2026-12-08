@@ -1,6 +1,6 @@
 # EffiMem: Efficient Multimodal Agent Memory through Joint Fidelity and Cache Optimization
 
-[Project Website](https://holayan.github.io/EffiMem_Code/) &nbsp;|&nbsp; [Paper](paper/effimem.pdf) &nbsp;|&nbsp; [Code](https://github.com/HolaYan/EffiMem_Code) &nbsp;|&nbsp; [Citation](#citation)
+[Project Website](https://holayan.github.io/EffiMem_Code/) &nbsp;|&nbsp; [Paper](https://arxiv.org/abs/2612.08451) &nbsp;|&nbsp; [PDF](https://arxiv.org/pdf/2612.08451) &nbsp;|&nbsp; [Code](https://github.com/HolaYan/EffiMem_Code) &nbsp;|&nbsp; [Citation](#citation)
 
 *Contact: Hongjun Liu (New York University), lh3862@nyu.edu. Questions and issues are welcome.*
 
@@ -114,9 +114,14 @@ assets/          figures for this README
 
 ```bibtex
 @misc{liu2026effimem,
-  title  = {EffiMem: Efficient Multimodal Agent Memory through Joint Fidelity and Cache Optimization},
-  author = {Liu, Hongjun and Chen, Shuyu and Sun, Kaiser and Li, Ruohao and Zhao, Chen},
-  year   = {2026}
+  title         = {EffiMem: Efficient Multimodal Agent Memory through Joint Fidelity and Cache Optimization},
+  author        = {Liu, Hongjun and Chen, Shuyu and Sun, Kaiser and Li, Ruohao and Zhao, Chen},
+  year          = {2026},
+  eprint        = {2612.08451},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  doi           = {10.48550/arXiv.2612.08451},
+  url           = {https://arxiv.org/abs/2612.08451}
 }
 ```
 
